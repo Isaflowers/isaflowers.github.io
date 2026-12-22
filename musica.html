@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#35152f">
+  <meta name="description" content="Explora la música, el álbum debut y el trabajo de composición de Isa Garcés.">
+  <title>Música — IsaFlowers Universe</title>
+  <link rel="icon" type="image/png" href="Img/LogoT.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+<style>
+  /* Marco exterior del catálogo de composición */
+  .composition-feature {
+    display: block;
+    max-width: 1180px; /* Limita el ancho en pantallas grandes */
+    margin: 56px auto 72px; /* Centra el bloque y separa las secciones */
+    padding: clamp(24px, 4vw, 44px); /* Ajusta el espacio interior al tamaño de pantalla */
+    border: 1px solid #eaddea;
+    border-radius: 26px;
+   background: rgba(247, 231, 241, 1); /* Fondo */
+    color: #35152f;
+    box-shadow: 0 12px 32px rgba(53, 21, 47, .06);
+  }
+
+  /* Título de “Historias para otras voces” */
+  .composition-copy h2 {
+    margin: 8px 0 14px;
+    color: #35152f;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+  }
+
+  /* Evita que aparezca una línea decorativa bajo el título */
+  .composition-copy h2::after {
+    content: none;
+  }
+
+  /* Texto descriptivo debajo del título */
+  .composition-copy p:not(.eyebrow) {
+    max-width: 760px;
+    color: #715e70;
+    line-height: 1.7;
+  }
+
+  /* Distribución del carrusel: flecha, diapositiva y flecha */
+  #composition-carousel {
+    display: grid !important;
+    grid-template-columns: 40px minmax(0, 1fr) 40px !important;
+    align-items: center !important;
+    gap: 12px;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 980px;
+    margin: 24px auto 0;
+  }
+
+  /* Oculta el carrusel hasta que el JavaScript agregue canciones */
+  #composition-carousel[hidden] {
+    display: none !important;
+  }
+
+  /* Ventana que permite deslizar entre las diapositivas */
+  #composition-carousel .composition-viewport {
+    grid-column: 2;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto;
+    border-radius: 18px;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* Oculta la barra de desplazamiento en Chrome y Safari */
+  #composition-carousel .composition-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fila horizontal que contiene todas las diapositivas */
+  #composition-track {
+    display: flex !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Apariencia y distribución de cada canción */
+  #composition-track .composition-slide {
+    box-sizing: border-box;
+    display: grid;
+    flex: 0 0 100%;
+    grid-template-columns: 168px minmax(0, 1fr); /* Portada a la izquierda, datos a la derecha */
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    min-height: 220px;
+    padding: 20px 24px;
+    border: 1px solid #d7b9d5;
+    border-radius: 18px;
+    background:rgba(53, 21, 47, 1); /* Color de la diapositiva */
+    color: #35152f;
+    box-shadow: 0 10px 26px rgba(93, 48, 91, .12);
+    scroll-snap-align: center;
+  }
+
+  /* Tamaño y forma de la portada */
+  .composition-slide Img,
+  .composition-cover-placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1; /* Mantiene la portada cuadrada */
+    border-radius: 16px;
+  }
+
+  /* Ajuste de la imagen dentro de su cuadro */
+  .composition-slide Img {
+    object-fit: cover;
+    box-shadow: 0 8px 22px rgba(53, 21, 47, .14);
+  }
+
+  /* Imagen decorativa que aparece si una canción no tiene portada */
+  .composition-cover-placeholder {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #e8c3de, #c29abd 72%);
+    color: #6f416b;
+    font-size: 3rem;
+  }
+
+  /* Título de cada canción */
+  .composition-slide h3 {
+    margin: 0 0 14px;
+    color: white;
+    font: 600 1.55rem/1.2 Georgia, "Times New Roman", serif;
+  }
+
+  /* Espaciado de los datos de cada canción */
+  .composition-slide p {
+    margin: 8px 0 0;
+    line-height: 1.5;
+  }
+
+  /* Color para etiquetas y mensaje cuando no hay canciones */
+  .composition-slide span,
+  .composition-empty {
+    color: #806a7e;
+  }
+
+  /* Botón para escuchar la canción */
+  .composition-listen {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 18px;
+    border-radius: 24px;
+    background:#d98ab8;
+    color: #35152f;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  /* Estilo de las flechas de navegación */
+  #composition-carousel .composition-arrow {
+    align-self: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    border: 1px solid #bf91ba;
+    border-radius: 50%;
+    background: #8a5b86;
+    color: #fffafd;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  /* Atenúa la flecha cuando no se puede avanzar en esa dirección */
+  #composition-carousel .composition-arrow:disabled {
+    background: #cdb7cc;
+    opacity: .55;
+    cursor: default;
+  }
+
+  /* Tamaño y trazo de los íconos SVG dentro de las flechas */
+  .composition-arrow svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Número de diapositiva y texto “Desliza para explorar” */
+  #composition-carousel .composition-controls {
+    grid-column: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    color: #765373;
+    font-size: .9rem;
+  }
+
+  /* Mensaje que aparece si todavía no hay canciones agregadas */
+  .composition-empty {
+    margin-top: 18px;
+  }
+
+  /* Cambios para pantallas de celular */
+  @media (max-width: 600px) {
+    .composition-feature {
+      margin: 42px auto 56px;
+      padding: 22px 16px;
+    }
+
+    /* Reduce el espacio reservado para las flechas */
+    #composition-carousel {
+      grid-template-columns: 32px minmax(0, 1fr) 32px !important;
+      gap: 8px;
+    }
+
+    /* Apila portada y datos verticalmente */
+    #composition-track .composition-slide {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      min-height: 0;
+      padding: 18px;
+      text-align: center;
+    }
+
+    /* Reduce las portadas para que encajen en el celular */
+    .composition-slide Img,
+    .composition-cover-placeholder {
+      width: min(100%, 150px);
+      margin: 0 auto;
+    }
+
+    /* Reduce el tamaño de las flechas */
+    #composition-carousel .composition-arrow {
+      width: 32px !important;
+      height: 32px !important;
+      min-height: 32px !important;
+    }
+  }
+  /*Cambia el color de las letras del carucell*/
+#composition-track .composition-slide,
+#composition-track .composition-slide h3,
+#composition-track .composition-slide p,
+#composition-track .composition-slide span {
+  color: rgba(255, 255, 255, 1) !important;
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <a class="brand" href="Home.html">
+    <Img src="Img/LogoT2.png" alt="IsaFlowers Universe" class="navbar-logo">
+  </a>
+
+  <button class="menu-toggle" aria-expanded="false"
+          aria-controls="main-nav" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+    <a href="Home.html">Inicio</a>
+    <a href="biografia.html">Biografía</a>
+    <a class="active" href="musica.html">Música</a>
+    <a href="proyectos.html">Proyectos</a>
+    <a href="comunidad.html">Comunidad</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="page-hero page-hero-music">
+    <p class="eyebrow">02 / SU MÚSICA</p>
+    <h1>Historias que<br><em>encuentran su voz.</em></h1>
+    <p>
+      Descubre la música de Isa, recorre sus distintas etapas y conoce también
+      las canciones que ha ayudado a crear para otras voces.
+    </p>
+    <span class="page-deco" aria-hidden="true">♫</span>
+  </section>
+
+  <section class="section-pad">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">UNA NUEVA ETAPA</p>
+        <h2>El universo de <span>Después del amor</span></h2>
+      </div>
+      <p>Una historia que también se cuenta a través de la música.</p>
+    </div>
+
+    <article class="music-feature">
+      <div class="record-art" aria-label="Ilustración decorativa de un disco">
+        <div class="record"><span>DDA</span></div>
+        <span class="record-spark">✧</span>
+        <span class="record-flower">✿</span>
+      </div>
+
+      <div class="music-feature-copy">
+        <p class="eyebrow">ÁLBUM DEBUT · 2025</p>
+        <h2>Después del amor</h2>
+        <p>
+          En 2025, Isa presentó su primer álbum, un proyecto de 16 canciones
+          que refleja su crecimiento personal y artístico. A través de su
+          música, transforma emociones y experiencias en canciones que
+          forman parte de una nueva etapa de su recorrido.
+        </p>
+        <p class="small-note">Publicado el 28 de febrero de 2025.</p>
+
+        <iframe
+          title="Escucha Después del amor, álbum de Isa Garcés en Spotify"
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/album/5qSNWSprgE8qbNM2l2KJIj?utm_source=generator"
+          width="100%" height="152" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+    </article>
+  <div class="section-heading">
+      <div>
+        <p class="eyebrow">EXPLORA EL ARCHIVO</p>
+        <h2>Más allá de una <span>canción</span></h2>
+      </div>
+      <p>Distintas formas de descubrir su universo musical.</p>
+    </div>
+
+    <section class="composition-feature" aria-labelledby="composition-title">
+      <div class="composition-copy">
+         <p class="eyebrow">CANCIONES</p>
+
+        <h2 id="composition-title">Historias para otras voces</h2>
+        <p>
+          Además de interpretar su propia música, Isa participa en la creación
+          de canciones para otros artistas. Aquí puedes conocer las canciones
+          y el rol que tuvo en cada una.
+        </p>
+        <div class="composition-carousel" id="composition-carousel" hidden>
+          <button class="composition-arrow" id="composition-prev" type="butto<button class="composition-arrow" id="composition-prev" type="button"
+  aria-label="Canción anterior">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="m15 18-6-6 6-6"></path>
+  </svg>
+</button>
+          <div class="composition-viewport" id="composition-viewport" tabindex="0" aria-label="Canciones compuestas">
+            <div class="composition-track" id="composition-track"></div>
+          </div>
+          <button class="composition-arrow" id="composition-next" type="button"
+  aria-label="Canción siguiente">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="m9 18 6-6-6-6"></path>
+  </svg>
+</button>
+          <div class="composition-controls">
+            <span id="composition-counter" aria-live="polite"></span>
+            <span aria-hidden="true">·</span>
+            <span>Desliza para explorar</span>
+          </div>
+        </div>
+        <p class="composition-empty" id="composition-empty">
+          Pronto añadiremos aquí las canciones y los roles confirmados.
+        </p>
+      </div>
+    </section>
+
+    <section class="playlist-section" aria-labelledby="listen-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ESCUCHA</p>
+          <h2 id="listen-title">Un espacio para <span>escuchar</span></h2>
+        </div>
+        <p>Vuelve a tus favoritas o descubre una nueva canción.</p>
+      </div>
+
+      <div class="playlist-frame">
+        <iframe
+          title="Música de Isa Garcés en Spotify"
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/artist/4xkkYZnuGYyxRIvkLz5LfY?utm_source=generator"
+          width="100%" height="352" frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </div>
+    </section>
+
+    <div class="center-cta">
+      <p>
+        Hay canciones que escuchamos una vez y otras a las que siempre
+        encontramos el camino de regreso.
+      </p>
+      <a class="button button-dark" href="comunidad.html">Comparte tu reseña ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="Home.html" aria-label="IsaFlowers Universe - Inicio">
+    <Img src="Img/LogoT.png" alt="IsaFlowers Universe" class="footer-logo">
+  </a>
+  <p>Hecho por fans, para fans. ♡</p>
+  <div class="footer-links">
+    <a href="Home.html">Inicio</a>
+    <a href="comunidad.html">Comunidad</a>
+    <a href="https://www.instagram.com/isaflowersfc/" class="instagram-link">Instagram ↗</a>
+  </div>
+  <small class="disclaimer">
+    Proyecto independiente de fans. No está afiliado ni representa
+    oficialmente a Isa Garcés.
+  </small>
+</footer>
+<script>
+  // Agrega aquí solo canciones con el rol de Isa confirmado.
+  const compositionCredits = [
+  {
+  title: "Qué Jodido",
+    artist: "Edwin Luna y La Trakalosa de Monterrey ft. MIA",
+    role: "Compositora",
+    cover: "Img/QJ.jpg",
+    description: "Qué jodido estar contigo y también estar sin ti."
+},
+  {
+  title: "Si No Te Quise",
+    artist: "Olga Lucía Vives",
+    role: "Compositora",
+    cover: "Img/SYNTQ.jpg",
+    description: "Si no te quise, dime por qué."
+},
+  {
+  title: "Vida Bonita",
+    artist: "Pablo Dazán",
+    role: "Compositora y corista",
+    cover: "Img/VB.png",
+    description: "Pa ver la vida bonita, solo hace falta mirar."
+},  {
+  title: "Imborrable",
+    artist: "Paula Arenas",
+    role: "Compositora",
+    cover: "Img/imborrable.jpg",
+    description: "Si tu huella es imborrable."
+}, {
+  title: "alas/corazonada",
+    artist: "Paulina Goto",
+    role: "Letrista",
+    cover: "Img/Crz.jpg",
+    description: "Una historia de sentimientos, decisiones y corazonadas."
+},  {
+  title: "Mi corazón es grande",
+    artist: "Raquel Sofía",
+    role: "Compositora y letrista",
+    cover: "Img/mi-corazon-es-grande.jpg",
+    description: "Una canción para descubrir todo lo que cabe en el corazón."
+},
+{
+    title: "Mr. Dalaba",
+    artist: "Ren Kai",
+    role: "Compositora",
+    cover: "Img/mr-dalaba.jpg",
+    description: "Suena el Dalaba y yo me vuelvo el Mr. Dalaba."
+  },
+  {
+  title: "I Like It",
+  artist: "Analu Dada, Diana Salas, Isabel Garcés, Karla Grunewaldt y Nisi",
+  role: "Intérprete",
+  cover: "Img/ILI.jpg",
+  description: "Una colaboración llena de actitud, libertad y energía."
+}
+
+  ];
+
+  const carousel = document.getElementById('composition-carousel');
+  const viewport = document.getElementById('composition-viewport');
+  const track = document.getElementById('composition-track');
+  const emptyMessage = document.getElementById('composition-empty');
+  const previousButton = document.getElementById('composition-prev');
+  const nextButton = document.getElementById('composition-next');
+  const counter = document.getElementById('composition-counter');
+
+  if (compositionCredits.length === 0) {
+    emptyMessage.hidden = false;
+  } else {
+    carousel.hidden = false;
+    emptyMessage.hidden = true;
+
+    compositionCredits.forEach(item => {
+      const slide = document.createElement('article');
+      slide.className = 'composition-slide';
+
+      if (item.cover) {
+        const cover = document.createElement('Img');
+        cover.src = item.cover;
+        cover.alt = `Portada de ${item.title}`;
+        slide.appendChild(cover);
+      } else {
+        const placeholder = document.createElement('div');
+        placeholder.className = 'composition-cover-placeholder';
+        placeholder.textContent = '♫';
+        placeholder.setAttribute('aria-hidden', 'true');
+        slide.appendChild(placeholder);
+      }
+
+      const info = document.createElement('div');
+
+      const title = document.createElement('h3');
+      title.textContent = item.title;
+      info.appendChild(title);
+
+      const artist = document.createElement('p');
+      artist.innerHTML = '<span>Interpretada por</span>';
+      artist.append(` ${item.artist}`);
+      info.appendChild(artist);
+
+      const role = document.createElement('p');
+      role.innerHTML = '<span>Rol</span>';
+      role.append(` ${item.role}`);
+      info.appendChild(role);
+
+      if (item.description) {
+        const description = document.createElement('p');
+        description.textContent = item.description;
+        info.appendChild(description);
+      }
+
+      if (item.album || item.year) {
+        const details = document.createElement('p');
+        details.textContent = [item.album, item.year]
+          .filter(Boolean)
+          .join(' · ');
+        info.appendChild(details);
+      }
+
+      if (item.listenUrl && /^https?:\/\//i.test(item.listenUrl)) {
+        const link = document.createElement('a');
+        link.className = 'composition-listen';
+        link.href = item.listenUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Escuchar canción ↗';
+        info.appendChild(link);
+      }
+
+      slide.appendChild(info);
+      track.appendChild(slide);
+    });
+
+    const updateCarousel = () => {
+      const current = Math.round(
+        viewport.scrollLeft / viewport.clientWidth
+      );
+
+      counter.textContent =
+        `${current + 1} / ${compositionCredits.length}`;
+
+      previousButton.disabled = current === 0;
+      nextButton.disabled = current >= compositionCredits.length - 1;
+    };
+
+    previousButton.addEventListener('click', () => {
+      viewport.scrollBy({
+        left: -viewport.clientWidth,
+        behavior: 'smooth'
+      });
+    });
+
+    nextButton.addEventListener('click', () => {
+      viewport.scrollBy({
+        left: viewport.clientWidth,
+        behavior: 'smooth'
+      });
+    });
+
+    viewport.addEventListener('scroll', () => {
+      requestAnimationFrame(updateCarousel);
+    });
+
+    if (compositionCredits.length < 2) {
+      previousButton.hidden = true;
+      nextButton.hidden = true;
+      document.querySelector('.composition-controls').hidden = true;
+    } else {
+      updateCarousel();
+    }
+  }
+</script>
+</body>
+</html>
