@@ -1,0 +1,2011 @@
+:root { /* Guarda colores y valores reutilizables en toda la hoja de estilos. */
+  --ink: #291a30; /* Color principal del texto. */
+  --muted: #76687b; /* Color para textos secundarios. */
+  --paper: #fffaf8; /* Color claro usado como fondo. */
+  --pink: #f2a7c3; /* Color rosado principal. */
+  --pink-soft: #fbe3ec; /* Rosado claro para fondos suaves. */
+  --lilac: #d8c5ef; /* Color lila. */
+  --plum: #53375f; /* Color ciruela. */
+  --line: #eadde9; /* Color para bordes y divisores. */
+  --cream: #f8efe8; /* Color crema. */
+  --white: #fff; /* Color blanco. */
+  --serif: Georgia, "Times New Roman", serif; /* Tipografía con remates para títulos. */
+  --sans: Arial, Helvetica, sans-serif; /* Tipografía sin remates para textos comunes. */
+  --content: 1160px; /* Ancho de contenido guardado como variable. */
+} /* Terminan las variables globales. */
+
+* { /* Selecciona todos los elementos de la página. */
+  box-sizing: border-box; /* Incluye relleno y bordes dentro del tamaño del elemento. */
+} /* Termina la regla general. */
+
+html { /* Configura el documento HTML. */
+  scroll-behavior: smooth; /* Hace suave el desplazamiento al ir a otra sección. */
+} /* Termina la regla de HTML. */
+
+body { /* Define los estilos principales de la página. */
+  margin: 0; /* Quita el margen predeterminado del navegador. */
+  background: var(--paper); /* Usa el color claro guardado en --paper. */
+  color: var(--ink); /* Usa el color de texto guardado en --ink. */
+  font-family: var(--sans); /* Usa la tipografía sin remates. */
+  line-height: 1.65; /* Define la altura entre líneas del texto. */
+} /* Terminan los estilos del cuerpo. */
+
+a { /* Define los estilos comunes de los enlaces. */
+  color: inherit; /* Hace que el enlace use el color de texto de su contenedor. */
+  text-decoration: none; /* Quita el subrayado predeterminado. */
+} /* Terminan los estilos de enlaces. */
+
+button { /* Define los estilos comunes de los botones. */
+  font: inherit; /* Hace que el botón use la misma tipografía que su contenedor. */
+} /* Terminan los estilos de botones. */
+
+.skip-link { /* Clase del enlace para saltar directamente al contenido principal. */
+  position: absolute; /* Permite ubicar el enlace en una posición concreta. */
+  left: -9999px; /* Lo deja fuera de la pantalla mientras no está enfocado. */
+  top: 1rem; /* Define su distancia desde la parte superior. */
+  background: white; /* Le da fondo blanco cuando se muestra. */
+  padding: .75rem; /* Añade espacio interior alrededor del texto. */
+  z-index: 100; /* Lo coloca sobre otros elementos cuando aparece. */
+} /* Terminan los estilos del enlace para saltar contenido. */
+
+.skip-link:focus { /* Muestra el enlace cuando recibe el enfoque del teclado. */
+  left: 1rem; /* Lo trae dentro de la pantalla desde el lado izquierdo. */
+} /* Termina el estilo de enfoque. */
+
+.site-header { /* Clase de la barra superior del sitio. */
+  min-height: 82px; /* Define la altura mínima de la barra. */
+  padding: 0 max(5vw, 24px); /* Añade espacio lateral, con un mínimo de 24 píxeles. */
+  display: flex; /* Organiza los elementos de la barra en una fila flexible. */
+  align-items: center; /* Centra verticalmente los elementos. */
+  justify-content: space-between; /* Separa la marca y el menú hacia los extremos. */
+  gap: 30px; /* Deja espacio entre los elementos de la barra. */
+  background: rgba(255, 250, 248, .96); /* Usa un fondo claro casi opaco. */
+  border-bottom: 1px solid rgba(234, 221, 233, .8); /* Añade un borde inferior tenue. */
+  position: relative; /* Permite posicionar elementos dentro de la barra. */
+  z-index: 10; /* Coloca la barra sobre otros elementos de la página. */
+} /* Terminan los estilos de la barra superior. */
+
+.brand { /* Clase que agrupa el símbolo y el nombre de la marca. */
+  display: inline-flex; /* Coloca sus elementos en línea usando Flexbox. */
+  align-items: center; /* Centra verticalmente los elementos de la marca. */
+  gap: 10px; /* Deja espacio entre el símbolo y el nombre. */
+  flex-shrink: 0; /* Evita que la marca se encoja si falta espacio. */
+} /* Terminan los estilos de la marca. */
+
+.brand-mark { /* Clase del símbolo decorativo de la marca. */
+  font-size: 2.2rem; /* Define el tamaño del símbolo. */
+  color: #c66e9a; /* Pinta el símbolo de rosado oscuro. */
+  line-height: 1; /* Reduce la altura de línea alrededor del símbolo. */
+} /* Terminan los estilos del símbolo. */
+
+.brand strong { /* Estiliza el nombre principal de la marca. */
+  display: block; /* Hace que el nombre ocupe su propia línea. */
+  font-family: var(--serif); /* Usa la tipografía con remates. */
+  font-size: 1.12rem; /* Define el tamaño del nombre. */
+  letter-spacing: .02em; /* Añade un pequeño espacio entre letras. */
+  line-height: 1.1; /* Ajusta la altura de línea del nombre. */
+} /* Terminan los estilos del nombre. */
+
+.brand small { /* Estiliza el texto pequeño debajo del nombre de marca. */
+  display: block; /* Hace que el texto pequeño aparezca en otra línea. */
+  font-size: .59rem; /* Define un tamaño reducido. */
+  letter-spacing: .32em; /* Separa bastante las letras. */
+  margin-top: 5px; /* Deja espacio encima del texto pequeño. */
+  color: var(--muted); /* Usa el color secundario. */
+} /* Terminan los estilos del texto pequeño de marca. */
+
+.main-nav { /* Clase de la navegación principal. */
+  display: flex; /* Coloca los enlaces en una fila flexible. */
+  align-items: center; /* Centra verticalmente los enlaces. */
+  gap: clamp(16px, 2.5vw, 34px); /* Ajusta el espacio entre enlaces según la pantalla. */
+} /* Terminan los estilos de la navegación. */
+
+.main-nav a { /* Estiliza cada enlace del menú principal. */
+  font-size: .79rem; /* Define el tamaño de letra. */
+  color: #67576c; /* Define el color morado grisáceo del enlace. */
+  position: relative; /* Permite colocar el indicador activo debajo del enlace. */
+  padding: 8px 0; /* Añade espacio vertical al enlace. */
+} /* Terminan los estilos de los enlaces del menú. */
+
+.main-nav a:hover, /* Selecciona el enlace bajo el cursor. */
+.main-nav a.active { /* Selecciona el enlace de la página actual. */
+  color: #9f4776; /* Cambia el enlace a rosado oscuro. */
+} /* Terminan los estilos de hover y enlace activo. */
+
+.main-nav a.active:after { /* Crea una línea decorativa debajo del enlace activo. */
+  content: ""; /* Genera el elemento visual vacío. */
+  position: absolute; /* Posiciona la línea respecto al enlace. */
+  bottom: 0; /* Coloca la línea en la parte inferior del enlace. */
+  left: 0; /* Alinea la línea con el borde izquierdo. */
+  right: 0; /* Hace que la línea llegue al borde derecho. */
+  height: 2px; /* Define el grosor de la línea. */
+  background: var(--pink); /* Usa el rosado guardado en --pink. */
+} /* Termina el indicador del enlace activo. */
+
+.menu-toggle { /* Clase del botón que abre el menú móvil. */
+  display: none; /* Oculta el botón en la vista amplia. */
+  background: none; /* Quita el fondo predeterminado del botón. */
+  border: 0; /* Quita el borde predeterminado. */
+  padding: 8px; /* Añade espacio interior para facilitar el toque. */
+} /* Terminan los estilos del botón del menú. */
+
+.menu-toggle span { /* Estiliza las líneas que forman el icono del menú. */
+  display: block; /* Hace que cada línea ocupe su propia fila. */
+  width: 24px; /* Define el ancho de cada línea. */
+  height: 2px; /* Define el grosor de cada línea. */
+  background: var(--ink); /* Pinta las líneas con el color principal del texto. */
+  margin: 5px; /* Deja espacio entre las líneas. */
+} /* Terminan los estilos de las líneas del menú. */
+
+.hero { /* Clase de la sección principal o portada. */
+  min-height: 610px; /* Define la altura mínima de la portada. */
+  padding: 78px max(7vw, 28px) 70px; /* Añade espacio interior arriba, a los lados y abajo. */
+  display: grid; /* Organiza el texto y la ilustración mediante CSS Grid. */
+  grid-template-columns: 1.1fr .9fr; /* Da un poco más de ancho a la columna de texto. */
+  align-items: center; /* Centra verticalmente las columnas. */
+  gap: 35px; /* Deja espacio entre el texto y la ilustración. */
+  background: radial-gradient(ellipse at 80% 35%, #f8e3ed 0, transparent 37%), linear-gradient(120deg, #fffaf8 0%, #fff6f8 55%, #f5eafa 100%); /* Combina un resplandor rosado con un degradado claro. */
+  overflow: hidden; /* Recorta elementos decorativos que sobresalgan de la portada. */
+  position: relative; /* Permite ubicar elementos decorativos dentro de la portada. */
+} /* Terminan los estilos de la portada. */
+
+.hero-copy { /* Clase que contiene los textos y botones de la portada. */
+  max-width: 620px; /* Limita el ancho del bloque de texto. */
+  position: relative; /* Permite controlar su capa visual. */
+  z-index: 1; /* Coloca el texto delante de elementos decorativos. */
+} /* Terminan los estilos del texto de portada. */
+
+.eyebrow { /* Clase para etiquetas pequeñas sobre títulos. */
+  font-size: .67rem; /* Define un tamaño pequeño. */
+  letter-spacing: .19em; /* Separa las letras. */
+  font-weight: 700; /* Muestra el texto en negrita. */
+  color: #a15b81; /* Pinta la etiqueta de rosado oscuro. */
+  margin: 0 0 16px; /* Quita el margen superior y deja espacio debajo. */
+} /* Terminan los estilos de las etiquetas pequeñas. */
+
+.sparkle { /* Clase del símbolo decorativo de brillo. */
+  font-size: 1rem; /* Define el tamaño del símbolo. */
+  margin-right: 6px; /* Deja espacio a su derecha. */
+} /* Terminan los estilos del brillo. */
+
+.hero h1, /* Selecciona el título h1 de la portada. */
+.page-hero h1 { /* También selecciona el título de las cabeceras internas. */
+  font: normal clamp(3.6rem, 7vw, 6.3rem)/.98 var(--serif); /* Ajusta tamaño y tipografía del título según la pantalla. */
+  letter-spacing: -.055em; /* Junta ligeramente las letras. */
+  margin: 0 0 24px; /* Quita margen superior y deja espacio debajo. */
+} /* Terminan los estilos de esos títulos. */
+
+.hero h1 em, /* Selecciona texto enfatizado dentro del título de portada. */
+.page-hero h1 em, /* También dentro de títulos de páginas internas. */
+.intro-strip h2 em { /* También dentro del título de la franja introductoria. */
+  font-weight: 400; /* Quita la negrita predeterminada de em. */
+  color: #bb6c98; /* Pinta ese texto de rosado oscuro. */
+} /* Terminan los estilos del texto enfatizado. */
+
+.hero-intro { /* Clase del párrafo de introducción de la portada. */
+  max-width: 510px; /* Limita el ancho del párrafo para facilitar su lectura. */
+  font-size: 1.02rem; /* Define el tamaño del texto. */
+  color: #6f6073; /* Usa un color morado grisáceo. */
+  line-height: 1.9; /* Aumenta la separación entre líneas. */
+} /* Terminan los estilos de la introducción. */
+
+.hero-actions { /* Clase que agrupa los botones y enlaces de la portada. */
+  display: flex; /* Coloca las acciones en una fila flexible. */
+  align-items: center; /* Centra verticalmente sus elementos. */
+  gap: 25px; /* Deja espacio entre las acciones. */
+  flex-wrap: wrap; /* Permite que pasen a otra línea si no caben. */
+  margin-top: 30px; /* Deja espacio sobre el grupo de acciones. */
+} /* Terminan los estilos de las acciones. */
+
+.button { /* Clase base compartida por los botones. */
+  display: inline-flex; /* Permite alinear contenido dentro del botón. */
+  align-items: center; /* Centra verticalmente el contenido. */
+  justify-content: center; /* Centra horizontalmente el contenido. */
+  gap: 12px; /* Deja espacio entre elementos dentro del botón. */
+  padding: 14px 21px; /* Define el espacio interior del botón. */
+  border-radius: 3px; /* Redondea ligeramente las esquinas. */
+  font-size: .8rem; /* Define el tamaño del texto. */
+  font-weight: 700; /* Muestra el texto en negrita. */
+  transition: transform .2s, box-shadow .2s; /* Suaviza el movimiento y la sombra al interactuar. */
+} /* Terminan los estilos base de botones. */
+
+.button:hover { /* Aplica estilos cuando el cursor está encima de un botón. */
+  transform: translateY(-2px); /* Sube el botón dos píxeles. */
+  box-shadow: 0 8px 22px #3b1d321c; /* Añade una sombra tenue debajo del botón. */
+} /* Terminan los estilos de interacción del botón. */
+
+.button-primary { /* Variante principal del botón. */
+  background: #5a3b62; /* Define el fondo morado. */
+  color: white; /* Define el texto blanco. */
+} /* Terminan los estilos del botón principal. */
+
+.button-dark { /* Variante oscura del botón. */
+  background: var(--ink); /* Usa el color principal de texto como fondo. */
+  color: white; /* Define el texto blanco. */
+} /* Terminan los estilos del botón oscuro. */
+
+.text-link { /* Clase de los enlaces que se muestran como texto subrayado. */
+  font-size: .82rem; /* Define el tamaño del texto. */
+  font-weight: 700; /* Muestra el enlace en negrita. */
+  border-bottom: 1px solid #d8a3bd; /* Dibuja una línea debajo del enlace. */
+  padding: 9px 0; /* Añade espacio vertical alrededor del enlace. */
+} /* Terminan los estilos del enlace de texto. */
+
+.independent-note { /* Clase de la nota de independencia en la portada. */
+  font-size: .68rem; /* Define un tamaño pequeño. */
+  color: #98899b; /* Usa un color gris morado. */
+  margin-top: 28px; /* Deja espacio encima de la nota. */
+} /* Terminan los estilos de la nota. */
+
+.hero-art { /* Clase del área de ilustraciones decorativas de la portada. */
+  height: 430px; /* Define la altura del área. */
+  max-width: 480px; /* Limita su ancho máximo. */
+  width: 100%; /* Permite que ocupe el ancho disponible. */
+  justify-self: left; /* Alinea el área al lado izquierdo de su columna. */
+  position: relative; /* Permite ubicar las decoraciones dentro del área. */
+  display: grid; /* Usa CSS Grid para centrar la ilustración. */
+  place-items: center; /* Centra el contenido horizontal y verticalmente. */
+} /* Terminan los estilos del área ilustrada. */
+
+.orbit { /* Clase del primer óvalo decorativo alrededor de las flores. */
+  position: absolute; /* Coloca el óvalo detrás de otros adornos. */
+  border: 1px solid #d9b5cf; /* Dibuja un borde fino rosado. */
+  border-radius: 50%; /* Redondea el borde hasta formar un óvalo. */
+  width: 340px; /* Define el ancho del óvalo. */
+  height: 340px; /* Define el alto del óvalo. */
+  transform: rotate(-22deg); /* Inclina el óvalo 22 grados. */
+} /* Terminan los estilos del primer óvalo. */
+
+.orbit-two { /* Clase del segundo óvalo decorativo. */
+  width: 420px; /* Define el ancho del segundo óvalo. */
+  height: 280px; /* Define su altura. */
+  transform: rotate(45deg); /* Inclina el óvalo 45 grados. */
+  border-color: #e8cadc; /* Cambia el color del borde. */
+} /* Terminan los estilos del segundo óvalo. */
+
+.moon { /* Clase del adorno con forma de luna. */
+  position: absolute; /* Permite ubicar la luna en el área ilustrada. */
+  top: 42px; /* La separa 42 píxeles desde arriba. */
+  right: 65px; /* La separa 65 píxeles desde la derecha. */
+  font-size: 3.3rem; /* Define el tamaño de la luna. */
+  color: #bd80a5; /* Pinta la luna de rosado malva. */
+} /* Terminan los estilos de la luna. */
+
+.flower { /* Clase base compartida por los adornos de flores. */
+  position: absolute; /* Permite ubicar cada flor individualmente. */
+  display: grid; /* Activa Grid para centrar su símbolo. */
+  place-items: center; /* Centra el símbolo dentro de su área. */
+  border-radius: 50%; /* Da una forma circular al área de la flor. */
+  font-size: 7.8rem; /* Define el tamaño base del símbolo. */
+  line-height: 1; /* Reduce el espacio vertical alrededor del símbolo. */
+  text-shadow: 0 12px 28px #9d5d8530; /* Añade una sombra rosada tenue. */
+} /* Terminan los estilos base de las flores. */
+
+.flower-one { /* Posiciona y colorea la primera flor. */
+  color: #d88eb1; /* Pinta la flor de rosado. */
+  left: 80px; /* La separa 80 píxeles desde la izquierda. */
+  top: 85px; /* La separa 85 píxeles desde arriba. */
+  transform: rotate(-15deg); /* Inclina la flor 15 grados. */
+} /* Terminan los estilos de la primera flor. */
+
+.flower-two { /* Posiciona y colorea la segunda flor. */
+  font-size: 6rem; /* Define un tamaño menor que el de la primera flor. */
+  color: #9d82c0; /* Pinta la flor de lila. */
+  right: 58px; /* La separa 58 píxeles desde la derecha. */
+  bottom: 74px; /* La separa 74 píxeles desde abajo. */
+  transform: rotate(16deg); /* Inclina la flor 16 grados. */
+} /* Terminan los estilos de la segunda flor. */
+
+.flower-three { /* Posiciona y colorea la tercera flor. */
+  font-size: 4.4rem; /* Define el tamaño de esta flor. */
+  color: #e9b4c8; /* Pinta la flor de rosado claro. */
+  left: 48px; /* La separa 48 píxeles desde la izquierda. */
+  bottom: 75px; /* La separa 75 píxeles desde abajo. */
+} /* Terminan los estilos de la tercera flor. */
+
+.art-label { /* Clase base para etiquetas dentro de la ilustración. */
+  position: absolute; /* Permite ubicar las etiquetas sobre la ilustración. */
+  font-size: .62rem; /* Define un tamaño pequeño. */
+  letter-spacing: .15em; /* Separa las letras. */
+  text-transform: uppercase; /* Muestra el texto en mayúsculas. */
+  color: #95718e; /* Pinta las etiquetas de malva. */
+} /* Terminan los estilos base de las etiquetas ilustradas. */
+
+.label-top { /* Posiciona la etiqueta superior. */
+  top: 20px; /* La separa 20 píxeles desde arriba. */
+  left: 40px; /* La separa 40 píxeles desde la izquierda. */
+  transform: rotate(-10deg); /* Inclina la etiqueta 10 grados. */
+} /* Terminan los estilos de la etiqueta superior. */
+
+.label-bottom { /* Posiciona la etiqueta inferior. */
+  bottom: 26px; /* La separa 26 píxeles desde abajo. */
+  right: 12px; /* La separa 12 píxeles desde la derecha. */
+  transform: rotate(-7deg); /* Inclina la etiqueta 7 grados. */
+} /* Terminan los estilos de la etiqueta inferior. */
+.section-pad { /* Clase para dar espacio interior a las secciones principales. */
+  padding: 90px max(7vw, 28px); /* Añade 90 píxeles arriba y abajo, y espacio lateral adaptable. */
+} /* Terminan los estilos de espacio de sección. */
+
+.intro-strip { /* Clase de la franja introductoria. */
+  text-align: center; /* Centra el texto. */
+  background: #fff; /* Define el fondo blanco. */
+} /* Terminan los estilos de la franja. */
+
+.intro-strip h2 { /* Estiliza el título de la franja introductoria. */
+  font: normal clamp(2.2rem, 4vw, 3.4rem)/1.15 var(--serif); /* Ajusta el tamaño del título y usa la tipografía con remates. */
+  margin: 0 0 20px; /* Quita margen superior y deja espacio debajo. */
+  letter-spacing: -.035em; /* Junta ligeramente las letras. */
+} /* Terminan los estilos del título introductorio. */
+
+.intro-strip > p:last-child { /* Selecciona el último párrafo hijo directo de la franja. */
+  max-width: 650px; /* Limita el ancho del texto. */
+  margin: 0 auto; /* Quita márgenes verticales y centra el párrafo. */
+  color: var(--muted); /* Usa el color secundario definido en :root. */
+  line-height: 1.9; /* Aumenta el espacio entre líneas. */
+} /* Terminan los estilos del párrafo introductorio. */
+
+.section-heading { /* Clase que organiza el título y descripción de una sección. */
+  display: flex; /* Coloca sus elementos en una fila flexible. */
+  align-items: end; /* Alinea los elementos por su borde inferior. */
+  justify-content: space-between; /* Separa título y descripción hacia los extremos. */
+  gap: 30px; /* Deja espacio entre ellos. */
+  margin-bottom: 32px; /* Separa el encabezado del contenido que viene después. */
+} /* Terminan los estilos del encabezado de sección. */
+
+.section-heading h2 { /* Estiliza el título de cada sección. */
+  font: normal clamp(2rem, 4vw, 3rem)/1.15 var(--serif); /* Ajusta tamaño y tipografía del título. */
+  letter-spacing: -.04em; /* Junta ligeramente las letras. */
+  margin: 0; /* Quita el margen predeterminado del título. */
+} /* Terminan los estilos del título de sección. */
+
+.section-heading h2 span { /* Estiliza la parte del título dentro de span. */
+  color: #c783a7; /* Pinta esa parte de rosado. */
+  font-size: .8em; /* La hace un poco más pequeña que el título. */
+} /* Terminan los estilos del span. */
+
+.section-heading > p { /* Estiliza el párrafo que acompaña al título. */
+  max-width: 320px; /* Limita el ancho del texto. */
+  color: var(--muted); /* Usa el color secundario. */
+  font-size: .87rem; /* Define un tamaño de texto menor. */
+  margin: 0 0 4px; /* Quita margen superior y deja cuatro píxeles debajo. */
+} /* Terminan los estilos del párrafo del encabezado. */
+
+.destination-grid { /* Clase que organiza las tarjetas de navegación o destinos. */
+  display: grid; /* Usa CSS Grid para distribuir las tarjetas. */
+  grid-template-columns: repeat(4, 1fr); /* Crea cuatro columnas del mismo ancho. */
+  gap: 16px; /* Deja espacio entre las tarjetas. */
+} /* Terminan los estilos de la cuadrícula de tarjetas. */
+
+.destination-card { /* Clase base de cada tarjeta de destino. */
+  min-height: 305px; /* Define la altura mínima de la tarjeta. */
+  padding: 23px 21px; /* Añade espacio interior. */
+  display: flex; /* Organiza el contenido con Flexbox. */
+  flex-direction: column; /* Apila los elementos verticalmente. */
+  align-items: flex-start; /* Alinea los elementos hacia la izquierda. */
+  border: 1px solid #eddfeb; /* Añade un borde lila claro. */
+  position: relative; /* Permite posicionar adornos dentro de la tarjeta. */
+  overflow: hidden; /* Recorta cualquier elemento que sobresalga. */
+  transition: transform .2s, box-shadow .2s; /* Suaviza el movimiento y la sombra al interactuar. */
+} /* Terminan los estilos base de las tarjetas. */
+
+.destination-card:hover { /* Aplica estilos cuando el cursor está sobre una tarjeta. */
+  transform: translateY(-5px); /* Sube la tarjeta cinco píxeles. */
+  box-shadow: 0 16px 34px #3b1d3210; /* Añade una sombra tenue. */
+} /* Terminan los efectos de las tarjetas. */
+
+.card-bio { /* Variante de color para la tarjeta de biografía. */
+  background: #f9e8ef; /* Define un fondo rosado pálido. */
+} /* Termina la variante de biografía. */
+
+.card-music { /* Variante de color para la tarjeta de música. */
+  background: #eee7f8; /* Define un fondo lila claro. */
+} /* Termina la variante de música. */
+
+.card-projects { /* Variante de color para la tarjeta de proyectos. */
+  background: #f7eee6; /* Define un fondo crema claro. */
+} /* Termina la variante de proyectos. */
+
+.card-community { /* Variante de color para la tarjeta de comunidad. */
+  background: #f7e4e9; /* Define un fondo rosado claro. */
+} /* Termina la variante de comunidad. */
+
+.card-number { /* Estiliza el número de cada tarjeta. */
+  font-size: .61rem; /* Define un tamaño pequeño. */
+  letter-spacing: .14em; /* Separa las letras o números. */
+  color: #826e86; /* Pinta el número de morado grisáceo. */
+} /* Terminan los estilos del número. */
+
+.card-symbol { /* Estiliza el símbolo decorativo de cada tarjeta. */
+  font-size: 2.6rem; /* Define el tamaño del símbolo. */
+  align-self: flex-end; /* Alinea el símbolo hacia la derecha. */
+  color: #a56a91; /* Pinta el símbolo de malva. */
+  margin: 5px 0 13px; /* Deja espacio alrededor del símbolo. */
+} /* Terminan los estilos del símbolo. */
+
+.destination-card h3 { /* Estiliza el título de cada tarjeta. */
+  font: normal 1.75rem var(--serif); /* Usa tipografía con remates y define el tamaño. */
+  margin: 0 0 9px; /* Quita el margen superior y deja espacio debajo. */
+} /* Terminan los estilos del título de tarjeta. */
+
+.destination-card p { /* Estiliza el párrafo de cada tarjeta. */
+  font-size: .82rem; /* Define el tamaño del texto. */
+  color: #6f6073; /* Usa un color morado grisáceo. */
+  line-height: 1.75; /* Aumenta el espacio entre líneas. */
+  margin: 0 0 20px; /* Quita margen superior y deja espacio debajo. */
+} /* Terminan los estilos del párrafo de tarjeta. */
+
+.card-arrow { /* Estiliza el enlace o flecha inferior de cada tarjeta. */
+  font-size: .73rem; /* Define un tamaño pequeño. */
+  font-weight: 700; /* Muestra el texto en negrita. */
+  margin-top: auto; /* Empuja el enlace hacia la parte inferior de la tarjeta. */
+  border-bottom: 1px solid #d8a3bd; /* Añade una línea debajo del enlace. */
+  padding-bottom: 4px; /* Separa el texto de la línea inferior. */
+} /* Terminan los estilos del enlace de tarjeta. */
+
+.quote-band { /* Clase de la franja que contiene una cita. */
+  background: #34223b; /* Define un fondo ciruela oscuro. */
+  color: white; /* Pinta el texto de blanco. */
+  text-align: center; /* Centra el contenido. */
+  padding: 62px 24px; /* Añade espacio interior vertical y horizontal. */
+} /* Terminan los estilos de la franja de cita. */
+
+.quote-flower { /* Estiliza el símbolo de flor de la cita. */
+  font-size: 2rem; /* Define el tamaño del símbolo. */
+  color: #edb4cd; /* Pinta el símbolo de rosado claro. */
+} /* Terminan los estilos de la flor. */
+
+.quote-band p { /* Estiliza el texto de la cita. */
+  font: normal clamp(1.6rem, 3.2vw, 2.5rem)/1.35 var(--serif); /* Ajusta tamaño y tipografía de la cita. */
+  margin: 13px 0 20px; /* Deja espacio arriba y debajo del texto. */
+} /* Terminan los estilos del texto de cita. */
+
+.quote-credit { /* Estiliza la atribución debajo de la cita. */
+  font-size: .62rem; /* Define un tamaño pequeño. */
+  letter-spacing: .25em; /* Separa las letras. */
+  color: #d9bad6; /* Pinta el texto de lila claro. */
+} /* Terminan los estilos de la atribución. */
+
+.site-footer { /* Clase del pie de página. */
+  display: grid; /* Organiza sus elementos con CSS Grid. */
+  grid-template-columns: 1fr auto; /* Crea una columna flexible y otra ajustada al contenido. */
+  gap: 12px 30px; /* Define espacio vertical y horizontal entre elementos. */
+  align-items: center; /* Centra verticalmente los elementos. */
+  padding: 35px max(7vw, 28px) 25px; /* Añade espacio interior adaptable. */
+  background: #fffaf8; /* Define el fondo claro del pie. */
+  border-top: 1px solid var(--line); /* Añade un borde superior usando el color de línea. */
+} /* Terminan los estilos del pie. */
+
+.footer-brand .brand-mark { /* Ajusta el símbolo de marca dentro del pie. */
+  font-size: 1.8rem; /* Reduce el tamaño del símbolo. */
+} /* Terminan los estilos del símbolo en el pie. */
+
+.footer-brand strong { /* Ajusta el nombre de marca dentro del pie. */
+  font-size: 1rem; /* Define el tamaño del nombre. */
+} /* Terminan los estilos del nombre en el pie. */
+
+.site-footer > p { /* Selecciona los párrafos hijos directos del pie. */
+  font-size: .78rem; /* Define un tamaño pequeño. */
+  color: var(--muted); /* Usa el color secundario. */
+  margin: 0; /* Quita los márgenes predeterminados. */
+} /* Terminan los estilos de los párrafos del pie. */
+
+.footer-links { /* Clase que agrupa los enlaces del pie de página. */
+  display: flex; /* Coloca los enlaces en una fila. */
+  gap: 20px; /* Deja espacio entre los enlaces. */
+  grid-column: 2; /* Ubica el grupo en la segunda columna de la cuadrícula. */
+  grid-row: 1; /* Ubica el grupo en la primera fila. */
+  align-self: end; /* Alinea el grupo hacia la parte inferior de su celda. */
+} /* Terminan los estilos de los enlaces del pie. */
+
+.footer-links a { /* Estiliza cada enlace del pie. */
+  font-size: .73rem; /* Define un tamaño pequeño. */
+  color: #7a687f; /* Pinta los enlaces de morado grisáceo. */
+} /* Terminan los estilos de los enlaces del pie. */
+
+.disclaimer { /* Clase de la nota legal o aclaración del pie. */
+  grid-column: 1 / -1; /* Hace que la nota ocupe todas las columnas. */
+  color: #a091a2; /* Define un tono gris morado claro. */
+  font-size: .65rem; /* Define un tamaño pequeño. */
+  border-top: 1px solid #f0e6ee; /* Añade una línea encima de la nota. */
+  padding-top: 15px; /* Deja espacio entre la línea y el texto. */
+  margin-top: 7px; /* Deja espacio encima de la línea. */
+} /* Terminan los estilos de la nota legal. */
+
+.page-hero { /* Clase de las cabeceras de páginas interiores. */
+  min-height: 355px; /* Define la altura mínima de la cabecera. */
+  padding: 74px max(8vw, 28px) 65px; /* Añade espacio interior adaptable. */
+  position: relative; /* Permite posicionar adornos dentro de la cabecera. */
+  overflow: hidden; /* Recorta adornos que sobresalgan. */
+  background: linear-gradient(115deg, #f9e7ef, #fff6f8 65%, #efe4f7); /* Crea un degradado rosado y lila. */
+} /* Terminan los estilos de las cabeceras interiores. */
+
+.page-hero h1 { /* Ajusta el título de las cabeceras interiores. */
+  font-size: clamp(3.2rem, 6vw, 5.4rem); /* Ajusta el tamaño según el ancho de pantalla. */
+  max-width: 780px; /* Limita el ancho del título. */
+  margin-bottom: 18px; /* Deja espacio debajo del título. */
+} /* Terminan los estilos del título interior. */
+
+.page-hero > p:not(.eyebrow) { /* Selecciona párrafos directos que no tengan la clase eyebrow. */
+  max-width: 580px; /* Limita el ancho del párrafo. */
+  color: #716175; /* Pinta el texto de morado grisáceo. */
+  margin: 0; /* Quita los márgenes predeterminados. */
+  line-height: 1.8; /* Aumenta el espacio entre líneas. */
+} /* Terminan los estilos del texto de cabecera. */
+
+.page-deco { /* Clase del adorno decorativo en las cabeceras. */
+  position: absolute; /* Permite ubicar el adorno en la cabecera. */
+  right: 10%; /* Lo separa un 10 % desde la derecha. */
+  top: 45px; /* Lo separa 45 píxeles desde arriba. */
+  font-size: 10rem; /* Define un tamaño muy grande. */
+  color: #dba3c2; /* Pinta el adorno de rosado. */
+  opacity: .6; /* Lo hace parcialmente transparente. */
+  transform: rotate(14deg); /* Inclina el adorno 14 grados. */
+} /* Terminan los estilos del adorno. */
+
+.page-hero-music { /* Variante de fondo para la cabecera de música. */
+  background: linear-gradient(115deg, #eee5f8, #fff8fb 70%, #f7e2eb); /* Aplica un degradado lila y rosado. */
+} /* Termina el fondo de música. */
+
+.page-hero-projects { /* Variante de fondo para la cabecera de proyectos. */
+  background: linear-gradient(115deg, #f6e9df, #fff8f5 70%, #f2e2f0); /* Aplica un degradado crema y lila. */
+} /* Termina el fondo de proyectos. */
+
+.page-hero-community { /* Variante de fondo para la cabecera de comunidad. */
+  background: linear-gradient(115deg, #f7e0ea, #fff7f8 70%, #eee4f7); /* Aplica un degradado rosado y lila. */
+} /* Termina el fondo de comunidad. */
+.editorial-layout { /* Organiza una sección editorial con una columna lateral y otra de contenido. */
+  display: grid; /* Usa CSS Grid para distribuir las columnas. */
+  grid-template-columns: 90px minmax(0, 760px); /* Crea una columna lateral de 90 px y otra de contenido de hasta 760 px. */
+  gap: 55px; /* Deja espacio entre las columnas. */
+  justify-content: center; /* Centra la cuadrícula dentro de la página. */
+  background: white; /* Define el fondo blanco. */
+} /* Terminan los estilos del diseño editorial. */
+
+.editorial-side { /* Clase de la columna lateral decorativa. */
+  border-right: 1px solid var(--line); /* Añade un divisor en el lado derecho. */
+  display: flex; /* Organiza sus elementos con Flexbox. */
+  flex-direction: column; /* Apila los elementos verticalmente. */
+  align-items: center; /* Centra los elementos horizontalmente. */
+  gap: 22px; /* Deja espacio entre los elementos laterales. */
+} /* Terminan los estilos de la columna lateral. */
+
+.side-number { /* Estiliza el número de la columna lateral. */
+  font: normal 2.7rem var(--serif); /* Define su tamaño y usa la tipografía con remates. */
+  color: #c783a7; /* Pinta el número de rosado. */
+} /* Terminan los estilos del número lateral. */
+
+.vertical-label { /* Estiliza la etiqueta escrita verticalmente. */
+  writing-mode: vertical-rl; /* Orienta el texto en vertical, de arriba hacia abajo. */
+  letter-spacing: .2em; /* Separa las letras. */
+  font-size: .59rem; /* Define un tamaño pequeño. */
+  color: #a18da4; /* Pinta el texto de lila grisáceo. */
+} /* Terminan los estilos de la etiqueta vertical. */
+
+.editorial-content h2, /* Selecciona los títulos h2 del contenido editorial. */
+.music-feature-copy h2, /* Selecciona el título de la descripción musical. */
+.submit-copy h2 { /* Selecciona el título del bloque para enviar contenido. */
+  font: normal clamp(2rem, 4vw, 3.1rem)/1.15 var(--serif); /* Ajusta el tamaño y tipografía del título según la pantalla. */
+  letter-spacing: -.035em; /* Junta ligeramente las letras. */
+  margin: 0 0 20px; /* Quita el margen superior y deja espacio debajo. */
+} /* Terminan los estilos de estos títulos. */
+
+.editorial-content .lead { /* Estiliza el párrafo introductorio del contenido editorial. */
+  font: normal 1.25rem/1.8 var(--serif); /* Define tamaño, altura de línea y tipografía. */
+  color: #6d5b70; /* Pinta el texto de morado grisáceo. */
+} /* Terminan los estilos del párrafo principal. */
+
+.editorial-content p:not(.eyebrow), /* Selecciona párrafos editoriales que no sean etiquetas eyebrow. */
+.music-feature-copy p:not(.eyebrow) { /* También selecciona párrafos de la descripción musical. */
+  color: #76687b; /* Define el color de texto secundario. */
+  line-height: 1.95; /* Aumenta el espacio entre líneas. */
+} /* Terminan los estilos de estos párrafos. */
+
+.editorial-content h3 { /* Estiliza subtítulos dentro del contenido editorial. */
+  font: normal 1.7rem var(--serif); /* Define tamaño y tipografía del subtítulo. */
+  margin-top: 45px; /* Deja espacio antes del subtítulo. */
+} /* Terminan los estilos de los subtítulos. */
+
+.fact-note { /* Clase del bloque de dato o nota destacada. */
+  display: flex; /* Coloca el icono y el texto en una fila. */
+  gap: 15px; /* Deja espacio entre el icono y el texto. */
+  background: #fbf0f5; /* Define el fondo rosado claro. */
+  border-left: 3px solid #d995b6; /* Añade un borde rosado en el lado izquierdo. */
+  padding: 18px; /* Añade espacio interior al bloque. */
+  margin: 30px 0; /* Deja espacio arriba y abajo. */
+} /* Terminan los estilos de la nota destacada. */
+
+.fact-note > span { /* Estiliza el icono dentro de la nota. */
+  font-size: 1.5rem; /* Define el tamaño del icono. */
+  color: #bb6c98; /* Pinta el icono de rosado oscuro. */
+} /* Terminan los estilos del icono de nota. */
+
+.fact-note strong { /* Estiliza el texto en negrita de la nota. */
+  font-size: .84rem; /* Define el tamaño del texto. */
+} /* Terminan los estilos del texto destacado. */
+
+.fact-note p { /* Estiliza el párrafo dentro de la nota. */
+  font-size: .79rem; /* Define un tamaño pequeño. */
+  margin: 5px 0 0; /* Deja cinco píxeles arriba y quita márgenes laterales e inferiores. */
+} /* Terminan los estilos del párrafo de nota. */
+
+.timeline { /* Clase que contiene una línea de tiempo. */
+  border-left: 1px solid #e7cbdc; /* Dibuja la línea vertical de la cronología. */
+  margin: 28px 0 36px 8px; /* Define espacio alrededor y desplaza un poco la línea. */
+  padding-left: 28px; /* Separa los eventos de la línea vertical. */
+} /* Terminan los estilos de la línea de tiempo. */
+
+.timeline-item { /* Clase de cada evento de la línea de tiempo. */
+  position: relative; /* Permite ubicar el punto del evento respecto a este bloque. */
+  padding: 0 0 27px; /* Deja espacio debajo de cada evento. */
+} /* Terminan los estilos del evento. */
+
+.timeline-item:last-child { /* Selecciona el último evento de la cronología. */
+  padding-bottom: 0; /* Quita el espacio inferior del último evento. */
+} /* Termina el ajuste del último evento. */
+
+.timeline-dot { /* Clase del punto decorativo de cada evento. */
+  position: absolute; /* Permite ubicarlo junto a la línea de tiempo. */
+  left: -34px; /* Lo desplaza hacia la izquierda del contenido. */
+  top: 5px; /* Lo separa cinco píxeles desde arriba. */
+  width: 11px; /* Define el ancho del punto. */
+  height: 11px; /* Define el alto del punto. */
+  background: #c87fa4; /* Pinta el centro del punto de rosado. */
+  border: 3px solid #f7e4ed; /* Añade un borde rosado muy claro. */
+  border-radius: 50%; /* Convierte el punto en un círculo. */
+} /* Terminan los estilos del punto. */
+
+.timeline-item small { /* Estiliza el texto pequeño de cada evento. */
+  font-size: .61rem; /* Define un tamaño reducido. */
+  letter-spacing: .16em; /* Separa las letras. */
+  color: #a15b81; /* Pinta el texto de rosado oscuro. */
+} /* Terminan los estilos del texto pequeño. */
+
+.timeline-item h4 { /* Estiliza el título de cada evento. */
+  font: normal 1.35rem var(--serif); /* Define tamaño y tipografía del título. */
+  margin: 4px 0; /* Deja poco espacio arriba y abajo. */
+} /* Terminan los estilos del título del evento. */
+
+.timeline-item p { /* Estiliza el párrafo de cada evento. */
+  font-size: .85rem; /* Define el tamaño del texto. */
+  margin: 0; /* Quita los márgenes predeterminados. */
+} /* Terminan los estilos del párrafo del evento. */
+
+.music-feature { /* Clase del bloque destacado de música. */
+  display: grid; /* Organiza la ilustración y el texto en columnas. */
+  grid-template-columns: .85fr 1.15fr; /* Da un poco más de ancho a la columna de texto. */
+  background: #f4e9f6; /* Define el fondo lila claro. */
+  min-height: 320px; /* Define la altura mínima del bloque. */
+  margin-bottom: 22px; /* Deja espacio debajo del bloque. */
+} /* Terminan los estilos de la sección musical. */
+
+.record-art { /* Clase del área ilustrada del disco. */
+  min-height: 300px; /* Define una altura mínima para la ilustración. */
+  display: grid; /* Usa Grid para centrar los adornos. */
+  place-items: center; /* Centra los elementos horizontal y verticalmente. */
+  position: relative; /* Permite posicionar los adornos dentro del área. */
+  background: radial-gradient(circle at 50% 45%, #e6c9e4, #c7b0dc); /* Crea un degradado radial lila. */
+} /* Terminan los estilos del área del disco. */
+
+.record { /* Clase que dibuja el disco de vinilo. */
+  width: 205px; /* Define el ancho del disco. */
+  height: 205px; /* Define el alto del disco. */
+  border-radius: 50%; /* Convierte el disco en un círculo. */
+  display: grid; /* Usa Grid para centrar la etiqueta del disco. */
+  place-items: center; /* Centra la etiqueta. */
+  background: repeating-radial-gradient(circle, #38283f 0 2px, #4b3555 3px 4px); /* Dibuja los surcos circulares del vinilo. */
+  box-shadow: 0 15px 30px #3e254530; /* Añade sombra debajo del disco. */
+} /* Terminan los estilos del vinilo. */
+
+.record:before { /* Crea la etiqueta circular del centro del disco. */
+  content: ""; /* Genera el elemento decorativo vacío. */
+  width: 82px; /* Define el ancho de la etiqueta central. */
+  height: 82px; /* Define el alto de la etiqueta central. */
+  border-radius: 50%; /* Convierte la etiqueta en círculo. */
+  background: #d995b6; /* Pinta la etiqueta central de rosado. */
+  position: absolute; /* Permite colocarla en el centro del disco. */
+} /* Terminan los estilos de la etiqueta central. */
+
+.record span { /* Estiliza el texto dentro de la etiqueta del disco. */
+  z-index: 1; /* Coloca el texto por encima de la etiqueta circular. */
+  font-size: .7rem; /* Define un tamaño pequeño. */
+  letter-spacing: .16em; /* Separa las letras. */
+  color: #44264a; /* Pinta el texto de morado oscuro. */
+} /* Terminan los estilos del texto del disco. */
+
+.record-spark { /* Clase del brillo decorativo del área musical. */
+  position: absolute; /* Permite ubicar el brillo sobre la ilustración. */
+  top: 35px; /* Lo separa 35 píxeles desde arriba. */
+  right: 38px; /* Lo separa 38 píxeles desde la derecha. */
+  font-size: 2rem; /* Define el tamaño del brillo. */
+  color: white; /* Pinta el brillo de blanco. */
+} /* Terminan los estilos del brillo. */
+
+.record-flower { /* Clase de la flor decorativa junto al disco. */
+  position: absolute; /* Permite ubicar la flor sobre el área ilustrada. */
+  bottom: 30px; /* La separa 30 píxeles desde abajo. */
+  left: 35px; /* La separa 35 píxeles desde la izquierda. */
+  font-size: 2.5rem; /* Define el tamaño de la flor. */
+  color: #fff0f6; /* Pinta la flor de rosado muy claro. */
+} /* Terminan los estilos de la flor decorativa. */
+
+.music-feature-copy { /* Clase del texto descriptivo junto a la ilustración musical. */
+  padding: 42px; /* Añade espacio interior alrededor del texto. */
+  align-self: center; /* Centra el texto verticalmente en su columna. */
+} /* Terminan los estilos del texto musical. */
+
+.small-note { /* Clase para notas pequeñas o aclaraciones. */
+  font-size: .73rem !important; /* Reduce el tamaño del texto y da prioridad a esta regla. */
+  color: #99889c !important; /* Aplica un color gris lila con prioridad. */
+} /* Terminan los estilos de la nota pequeña. */
+
+.three-cards { /* Clase que organiza tres tarjetas pequeñas. */
+  display: grid; /* Usa CSS Grid para colocar las tarjetas. */
+  grid-template-columns: repeat(3, 1fr); /* Crea tres columnas iguales. */
+  gap: 17px; /* Deja espacio entre tarjetas. */
+} /* Terminan los estilos de la cuadrícula de tres tarjetas. */
+
+.mini-card { /* Clase base de las tarjetas pequeñas. */
+  padding: 25px; /* Añade espacio interior. */
+  border: 1px solid var(--line); /* Añade borde usando el color de línea global. */
+  background: #fff; /* Define el fondo blanco. */
+} /* Terminan los estilos de las tarjetas pequeñas. */
+
+.mini-icon { /* Estiliza el icono de cada tarjeta pequeña. */
+  font-size: 1.8rem; /* Define el tamaño del icono. */
+  color: #bd7ea0; /* Pinta el icono de rosado malva. */
+} /* Terminan los estilos del icono. */
+
+.mini-card .eyebrow { /* Ajusta la etiqueta pequeña dentro de una tarjeta pequeña. */
+  margin-top: 18px; /* Deja espacio encima de la etiqueta. */
+  font-size: .6rem; /* Reduce el tamaño de la etiqueta. */
+} /* Terminan los ajustes de la etiqueta. */
+
+.mini-card h3 { /* Estiliza el título de cada tarjeta pequeña. */
+  font: normal 1.5rem var(--serif); /* Define tamaño y tipografía del título. */
+  margin: 0 0 8px; /* Quita margen superior y deja espacio debajo. */
+} /* Terminan los estilos del título de tarjeta pequeña. */
+
+.mini-card p:last-child { /* Selecciona el último párrafo de cada tarjeta pequeña. */
+  font-size: .82rem; /* Define un tamaño compacto. */
+  color: var(--muted); /* Usa el color secundario. */
+  line-height: 1.8; /* Aumenta el espacio entre líneas. */
+} /* Terminan los estilos del último párrafo. */
+
+.center-cta { /* Clase del bloque de llamada a la acción centrada. */
+  text-align: center; /* Centra el texto y el botón. */
+  padding: 52px 20px 0; /* Añade espacio arriba y a los lados. */
+} /* Terminan los estilos de la llamada a la acción. */
+
+.center-cta p { /* Estiliza el texto de la llamada a la acción. */
+  font: normal 1.35rem var(--serif); /* Define tamaño y tipografía. */
+  margin: 0 0 20px; /* Quita margen superior y deja espacio debajo. */
+} /* Terminan los estilos del texto de llamada. */
+
+.project-list { /* Clase que contiene una lista de proyectos. */
+  border-top: 1px solid var(--line); /* Añade un borde superior usando el color de línea. */
+} /* Terminan los estilos de la lista. */
+
+.project-row { /* Clase de cada fila de proyecto. */
+  display: grid; /* Organiza los elementos de la fila en cuadrícula. */
+  grid-template-columns: 45px 85px 1fr 30px; /* Reserva columnas para índice, símbolo, texto y marca. */
+  align-items: center; /* Centra verticalmente los elementos. */
+  gap: 22px; /* Deja espacio entre columnas. */
+  padding: 30px 0; /* Añade espacio vertical a cada fila. */
+  border-bottom: 1px solid var(--line); /* Separa las filas con una línea. */
+} /* Terminan los estilos de la fila de proyecto. */
+
+.project-index { /* Estiliza el número de índice del proyecto. */
+  font: normal 1.2rem var(--serif); /* Define tamaño y tipografía del índice. */
+  color: #a38da6; /* Pinta el índice de lila grisáceo. */
+} /* Terminan los estilos del índice. */
+
+.project-symbol { /* Clase del cuadro con el símbolo del proyecto. */
+  height: 76px; /* Define la altura del cuadro. */
+  width: 76px; /* Define el ancho del cuadro. */
+  display: grid; /* Usa Grid para centrar el símbolo. */
+  place-items: center; /* Centra el símbolo horizontal y verticalmente. */
+  font-size: 2.4rem; /* Define el tamaño del símbolo. */
+  color: #a45f88; /* Pinta el símbolo de rosado oscuro. */
+  background: #f7e4ed; /* Define un fondo rosado claro. */
+} /* Terminan los estilos del cuadro del símbolo. */
+
+.symbol-dubbing { /* Variante de estilo para el símbolo de doblaje. */
+  background: #eee5f8; /* Usa un fondo lila claro. */
+  color: #8870ad; /* Pinta el símbolo de lila más oscuro. */
+} /* Termina la variante de doblaje. */
+
+.symbol-voice { /* Variante de estilo para el símbolo de voz. */
+  background: #f7eade; /* Usa un fondo crema. */
+  color: #b17b8d; /* Pinta el símbolo de rosa amarronado. */
+} /* Termina la variante de voz. */
+
+.project-copy .eyebrow { /* Ajusta la etiqueta pequeña del texto del proyecto. */
+  font-size: .61rem; /* Define un tamaño reducido. */
+  margin-bottom: 5px; /* Deja un pequeño espacio debajo. */
+} /* Terminan los ajustes de la etiqueta del proyecto. */
+
+.project-copy h3 { /* Estiliza el título del proyecto. */
+  font: normal 1.8rem var(--serif); /* Define tamaño y tipografía del título. */
+  margin: 0; /* Quita el margen predeterminado. */
+} /* Terminan los estilos del título de proyecto. */
+
+.project-copy p:not(.eyebrow) { /* Selecciona los párrafos del proyecto que no son etiquetas. */
+  font-size: .84rem; /* Define el tamaño del texto. */
+  color: var(--muted); /* Usa el color secundario. */
+  margin: 6px 0 12px; /* Deja espacio arriba y debajo del párrafo. */
+  max-width: 680px; /* Limita el ancho del texto. */
+} /* Terminan los estilos del párrafo de proyecto. */
+
+.tag-row { /* Clase que agrupa etiquetas de un proyecto. */
+  display: flex; /* Coloca las etiquetas en una fila flexible. */
+  gap: 8px; /* Deja espacio entre etiquetas. */
+  flex-wrap: wrap; /* Permite que las etiquetas pasen a otra línea. */
+} /* Terminan los estilos de la fila de etiquetas. */
+
+.tag-row span { /* Estiliza cada etiqueta de proyecto. */
+  border: 1px solid #e9dbe8; /* Añade un borde lila claro. */
+  padding: 3px 9px; /* Añade espacio dentro de la etiqueta. */
+  font-size: .65rem; /* Define un tamaño pequeño. */
+  color: #806c84; /* Pinta el texto de morado grisáceo. */
+  border-radius: 20px; /* Redondea las esquinas de la etiqueta. */
+} /* Terminan los estilos de las etiquetas. */
+
+.project-mark { /* Estiliza la marca o adorno al final de la fila. */
+  color: #bd7ea0; /* Pinta el adorno de rosado malva. */
+} /* Terminan los estilos del adorno de proyecto. */
+
+.wide-note { /* Clase para una nota que ocupa un área amplia. */
+  margin-top: 30px; /* Deja espacio encima de la nota. */
+} /* Termina el estilo de la nota amplia. */
+
+.filter-row { /* Clase que organiza los botones de filtro. */
+  display: flex; /* Coloca los botones en una fila flexible. */
+  gap: 9px; /* Deja espacio entre botones. */
+  flex-wrap: wrap; /* Permite que los botones pasen a otra línea. */
+  margin: 0 0 25px; /* Quita margen superior y deja espacio debajo. */
+} /* Terminan los estilos de la fila de filtros. */
+
+.filter-button { /* Clase base de los botones de filtro. */
+  border: 1px solid #e7d6e4; /* Añade un borde lila claro. */
+  background: transparent; /* Deja transparente el fondo. */
+  padding: 9px 15px; /* Añade espacio interior. */
+  border-radius: 30px; /* Redondea el botón en forma de píldora. */
+  color: #806c84; /* Pinta el texto de morado grisáceo. */
+  font-size: .75rem; /* Define el tamaño de texto. */
+  cursor: pointer; /* Muestra el cursor de clic al pasar encima. */
+} /* Terminan los estilos base de filtros. */
+
+.filter-button:hover, /* Selecciona el filtro bajo el cursor. */
+.filter-button.active { /* Selecciona el filtro activo. */
+  background: #563a60; /* Pinta el fondo de morado. */
+  color: #fff; /* Pinta el texto de blanco. */
+  border-color: #563a60; /* Cambia el borde al mismo morado del fondo. */
+} /* Terminan los estilos de filtros activos. */
+
+.review-grid { /* Clase que organiza las tarjetas de reseñas. */
+  display: grid; /* Usa CSS Grid para distribuir las tarjetas. */
+  grid-template-columns: repeat(3, 1fr); /* Crea tres columnas iguales. */
+  gap: 17px; /* Deja espacio entre las tarjetas. */
+} /* Terminan los estilos de la cuadrícula de reseñas. */
+
+.review-card { /* Clase base de cada tarjeta de reseña. */
+  background: #fff; /* Define un fondo blanco. */
+  border: 1px solid var(--line); /* Añade borde usando el color global de línea. */
+  padding: 24px; /* Añade espacio interior. */
+  display: flex; /* Organiza el contenido con Flexbox. */
+  flex-direction: column; /* Apila el contenido verticalmente. */
+  min-height: 300px; /* Define la altura mínima de la tarjeta. */
+} /* Terminan los estilos de las tarjetas de reseñas. */
+
+.review-top { /* Clase de la fila superior de una reseña. */
+  display: flex; /* Coloca sus elementos en una fila. */
+  justify-content: space-between; /* Separa los elementos hacia los extremos. */
+  align-items: center; /* Los centra verticalmente. */
+} /* Terminan los estilos de la parte superior. */
+
+.review-quote { /* Estiliza el símbolo de comillas de la reseña. */
+  font: normal 3rem/1 var(--serif); /* Define tamaño, altura de línea y tipografía. */
+  color: #d18eaf; /* Pinta las comillas de rosado. */
+} /* Terminan los estilos de las comillas. */
+
+.review-category { /* Estiliza la categoría de la reseña. */
+  font-size: .55rem; /* Define un tamaño muy pequeño. */
+  letter-spacing: .13em; /* Separa las letras. */
+  color: #a15b81; /* Pinta el texto de rosado oscuro. */
+  font-weight: 700; /* Muestra la categoría en negrita. */
+} /* Terminan los estilos de la categoría. */
+
+.review-text { /* Estiliza el texto principal de la reseña. */
+  font: normal 1.1rem/1.8 var(--serif); /* Define tamaño, altura de línea y tipografía. */
+  color: #55465c; /* Pinta el texto de morado oscuro. */
+  margin: 17px 0 26px; /* Deja espacio arriba y debajo del texto. */
+} /* Terminan los estilos del texto de reseña. */
+
+.review-bottom { /* Clase de la fila inferior de una reseña. */
+  margin-top: auto; /* Empuja esta fila hacia la parte inferior de la tarjeta. */
+  display: flex; /* Coloca sus elementos en una fila. */
+  align-items: center; /* Los centra verticalmente. */
+  gap: 10px; /* Deja espacio entre elementos. */
+  border-top: 1px solid #f0e5ed; /* Añade un divisor encima de la fila. */
+  padding-top: 15px; /* Deja espacio entre el borde y el contenido. */
+} /* Terminan los estilos de la fila inferior. */
+
+.avatar { /* Clase base de los avatares de reseña. */
+  height: 34px; /* Define el alto del avatar. */
+  width: 34px; /* Define el ancho del avatar. */
+  display: grid; /* Usa Grid para centrar las iniciales o símbolo. */
+  place-items: center; /* Centra el contenido del avatar. */
+  border-radius: 50%; /* Hace que el avatar sea circular. */
+  font-family: var(--serif); /* Usa tipografía con remates. */
+  font-size: 1rem; /* Define el tamaño de las iniciales. */
+  color: #67435f; /* Pinta las iniciales de morado. */
+} /* Terminan los estilos base del avatar. */
+
+.avatar-pink { /* Variante rosada del avatar. */
+  background: #f6d6e4; /* Define un fondo rosado claro. */
+} /* Termina la variante rosada. */
+
+.avatar-lilac { /* Variante lila del avatar. */
+  background: #e5daf4; /* Define un fondo lila claro. */
+} /* Termina la variante lila. */
+
+.avatar-peach { /* Variante durazno del avatar. */
+  background: #f5e1d6; /* Define un fondo durazno claro. */
+} /* Termina la variante durazno. */
+
+.review-bottom strong, /* Selecciona el nombre destacado del autor. */
+.review-bottom small { /* También selecciona el texto secundario del autor. */
+  display: block; /* Coloca cada texto en su propia línea. */
+} /* Terminan los estilos de los textos del autor. */
+
+.review-bottom strong { /* Estiliza el nombre del autor de la reseña. */
+  font-size: .74rem; /* Define el tamaño del nombre. */
+} /* Terminan los estilos del nombre. */
+
+.review-bottom small { /* Estiliza la información secundaria del autor. */
+  font-size: .62rem; /* Define un tamaño más pequeño. */
+  color: #a08fa2; /* Pinta el texto de gris lila. */
+} /* Terminan los estilos de información secundaria. */
+
+.heart { /* Clase del corazón decorativo de la reseña. */
+  margin-left: auto; /* Empuja el corazón hacia el extremo derecho. */
+  color: #cc85a7; /* Pinta el corazón de rosado. */
+  font-size: 1.4rem; /* Define el tamaño del corazón. */
+} /* Terminan los estilos del corazón. */
+
+.demo-warning { /* Clase de la nota que informa que la sección es una demostración. */
+  display: flex; /* Coloca el icono y el texto en una fila. */
+  gap: 10px; /* Deja espacio entre icono y texto. */
+  align-items: flex-start; /* Alinea los elementos por arriba. */
+  font-size: .73rem; /* Define un tamaño pequeño. */
+  color: #8b798e; /* Pinta el texto de gris lila. */
+  background: #f8f0f5; /* Define un fondo rosado muy claro. */
+  padding: 14px 17px; /* Añade espacio interior. */
+  margin: 22px 0 55px; /* Deja espacio arriba y bastante espacio debajo. */
+} /* Terminan los estilos de la nota de demostración. */
+
+.demo-warning span { /* Estiliza el icono dentro de la nota. */
+  color: #b96c94; /* Pinta el icono de rosado oscuro. */
+} /* Termina el estilo del icono. */
+.submit-panel { /* Clase del panel para invitar a enviar contenido. */
+  display: grid; /* Organiza la decoración y el texto en columnas. */
+  grid-template-columns: 180px 1fr; /* Reserva 180 píxeles para la decoración y el resto para el texto. */
+  gap: 30px; /* Deja espacio entre las columnas. */
+  align-items: center; /* Centra verticalmente el contenido de las columnas. */
+  background: #382640; /* Define un fondo ciruela oscuro. */
+  color: #fff; /* Define texto blanco. */
+  padding: 44px; /* Añade espacio interior alrededor del panel. */
+} /* Terminan los estilos del panel. */
+
+.submit-decoration { /* Clase de la decoración circular del panel. */
+  font-size: 6rem; /* Define el tamaño grande del símbolo. */
+  display: grid; /* Usa Grid para centrar el símbolo. */
+  place-items: center; /* Centra el símbolo horizontal y verticalmente. */
+  color: #e7a8c5; /* Pinta el símbolo de rosado claro. */
+  border: 1px solid #795a80; /* Añade un borde lila oscuro. */
+  border-radius: 50%; /* Convierte el contenedor en círculo. */
+  width: 145px; /* Define el ancho del círculo. */
+  height: 145px; /* Define el alto del círculo. */
+  justify-self: center; /* Centra el círculo en su columna. */
+} /* Terminan los estilos de la decoración. */
+
+.submit-copy .eyebrow { /* Ajusta la etiqueta pequeña dentro del panel. */
+  color: #e7a8c5; /* Pinta la etiqueta de rosado claro. */
+} /* Termina el ajuste de la etiqueta. */
+
+.submit-copy h2 { /* Ajusta el título dentro del panel. */
+  margin-bottom: 12px; /* Deja espacio debajo del título. */
+} /* Termina el ajuste del título. */
+
+.submit-copy > p:not(.eyebrow) { /* Selecciona los párrafos del panel que no son etiquetas eyebrow. */
+  color: #e1d3e4; /* Pinta el texto de lila muy claro. */
+  font-size: .87rem; /* Define el tamaño del texto. */
+  line-height: 1.85; /* Aumenta la separación entre líneas. */
+} /* Terminan los estilos de los párrafos. */
+
+.submit-copy .small-note { /* Ajusta la nota pequeña dentro del panel. */
+  color: #c0adc5 !important; /* Fuerza el color lila claro sobre otras reglas. */
+} /* Termina el ajuste de la nota pequeña. */
+
+.submit-panel .button { /* Ajusta el botón dentro del panel. */
+  margin-top: 8px; /* Deja espacio encima del botón. */
+} /* Termina el ajuste del botón. */
+
+@media (max-width: 900px) { /* Aplica estos ajustes cuando la pantalla mide 900 píxeles o menos. */
+  .site-header { /* Ajusta la barra superior en pantallas medianas. */
+    padding: 0 25px; /* Define 25 píxeles de espacio a cada lado. */
+  } /* Terminan los ajustes de la barra. */
+
+  .main-nav { /* Ajusta la navegación principal en pantallas medianas. */
+    gap: 15px; /* Reduce el espacio entre enlaces. */
+  } /* Terminan los ajustes de navegación. */
+
+  .main-nav a { /* Ajusta los enlaces del menú en pantallas medianas. */
+    font-size: .72rem; /* Reduce el tamaño de la letra. */
+  } /* Terminan los ajustes de enlaces. */
+
+  .hero { /* Ajusta la portada en pantallas medianas. */
+    grid-template-columns: 1fr .8fr; /* Reduce un poco el ancho de la columna ilustrada. */
+    padding-left: 6vw; /* Define el espacio izquierdo según el ancho de pantalla. */
+    padding-right: 6vw; /* Define el espacio derecho según el ancho de pantalla. */
+  } /* Terminan los ajustes de la portada. */
+
+  .hero-art { /* Ajusta el área ilustrada de la portada. */
+    transform: scale(.85); /* Reduce la ilustración al 85 % de su tamaño. */
+  } /* Termina el ajuste de la ilustración. */
+
+  .destination-grid { /* Ajusta la cuadrícula de destinos. */
+    grid-template-columns: repeat(2, 1fr); /* Cambia a dos columnas iguales. */
+  } /* Terminan los ajustes de la cuadrícula. */
+
+  .destination-card { /* Ajusta la altura de las tarjetas de destino. */
+    min-height: 260px; /* Reduce su altura mínima. */
+  } /* Termina el ajuste de tarjetas. */
+
+  .section-pad { /* Ajusta el espacio de las secciones. */
+    padding: 70px 6vw; /* Reduce el espacio vertical y adapta el lateral. */
+  } /* Terminan los ajustes de secciones. */
+
+  .review-grid { /* Ajusta la cuadrícula de reseñas. */
+    grid-template-columns: repeat(2, 1fr); /* Muestra dos columnas de reseñas. */
+  } /* Terminan los ajustes de la cuadrícula de reseñas. */
+
+  .review-card:last-child { /* Selecciona la última tarjeta de reseña. */
+    grid-column: 1 / -1; /* Hace que ocupe el ancho de las dos columnas. */
+    min-height: 240px; /* Reduce la altura mínima de la última tarjeta. */
+  } /* Termina el ajuste de la última reseña. */
+
+  .editorial-layout { /* Ajusta las columnas del diseño editorial. */
+    grid-template-columns: 55px minmax(0, 760px); /* Reduce el ancho de la columna lateral. */
+    gap: 30px; /* Reduce el espacio entre columnas. */
+  } /* Terminan los ajustes editoriales. */
+} /* Terminan los estilos para pantallas medianas. */
+
+@media (max-width: 650px) { /* Aplica estos estilos cuando la pantalla mide 650 píxeles o menos. */
+  .site-header { /* Ajusta la barra superior en móviles. */
+    min-height: 72px; /* Reduce la altura mínima de la barra. */
+    padding: 0 20px; /* Define 20 píxeles de espacio a los lados. */
+  } /* Terminan los ajustes de la barra móvil. */
+
+  .menu-toggle { /* Muestra el botón del menú en móviles. */
+    display: block; /* Cambia el botón de oculto a visible. */
+    cursor: pointer; /* Muestra el cursor de clic al interactuar. */
+  } /* Terminan los estilos del botón móvil. */
+
+  .main-nav { /* Define el menú desplegable móvil. */
+    display: none; /* Mantiene el menú oculto hasta que se abra. */
+    position: absolute; /* Permite ubicarlo debajo de la barra superior. */
+    top: 71px; /* Sitúa el menú a 71 píxeles desde el borde superior. */
+    left: 0; /* Lo alinea con el borde izquierdo. */
+    right: 0; /* Lo extiende hasta el borde derecho. */
+    padding: 14px 22px 22px; /* Añade espacio interior al menú. */
+    background: var(--paper); /* Usa el color claro guardado en --paper. */
+    border-bottom: 1px solid var(--line); /* Añade un borde inferior. */
+    box-shadow: 0 12px 20px #39233a12; /* Añade una sombra debajo del menú. */
+    flex-direction: column; /* Apila los enlaces verticalmente. */
+    align-items: stretch; /* Hace que los enlaces ocupen el ancho disponible. */
+    gap: 0; /* Quita el espacio entre filas; los bordes separan los enlaces. */
+  } /* Terminan los estilos base del menú móvil. */
+
+  .main-nav.open { /* Muestra el menú cuando JavaScript agrega la clase open. */
+    display: flex; /* Cambia el menú de oculto a visible y activa Flexbox. */
+  } /* Terminan los estilos del menú abierto. */
+
+  .main-nav a { /* Ajusta los enlaces dentro del menú móvil. */
+    font-size: .88rem; /* Aumenta el tamaño respecto a la vista mediana. */
+    padding: 12px 0; /* Añade espacio vertical a cada enlace. */
+    border-bottom: 1px solid #f1e7ef; /* Separa los enlaces con una línea clara. */
+  } /* Terminan los estilos de enlaces móviles. */
+
+  .main-nav a:last-child { /* Selecciona el último enlace del menú. */
+    border-bottom: 0; /* Quita su borde inferior. */
+  } /* Termina el ajuste del último enlace. */
+
+  .main-nav a.active:after { /* Selecciona la línea bajo el enlace activo. */
+    display: none; /* Oculta esa línea en el menú móvil. */
+  } /* Termina el ajuste del enlace activo. */
+
+  .hero { /* Cambia el diseño de la portada para móviles. */
+    display: flex; /* Usa Flexbox para ordenar el contenido. */
+    flex-direction: column; /* Apila texto e ilustración verticalmente. */
+    align-items: stretch; /* Hace que los bloques ocupen el ancho disponible. */
+    padding: 55px 24px 35px; /* Define el espacio interior de la portada móvil. */
+    gap: 0; /* Quita el espacio automático entre los elementos. */
+    min-height: unset; /* Quita la altura mínima fijada para pantallas grandes. */
+  } /* Terminan los ajustes de portada para móviles. */
+
+  .hero h1 { /* Ajusta el título principal en móviles. */
+    font-size: clamp(3.4rem, 15vw, 5rem); /* Adapta el tamaño del título al ancho del móvil. */
+  } /* Terminan los ajustes del título móvil. */
+
+  .hero-intro { /* Ajusta el texto introductorio de la portada. */
+    font-size: .92rem; /* Reduce el tamaño del texto. */
+  } /* Termina el ajuste de la introducción. */
+
+  .hero-art { /* Ajusta el área ilustrada de la portada en móviles. */
+    height: 280px; /* Reduce la altura del área. */
+    max-width: 330px; /* Limita el ancho de la ilustración. */
+    transform: none; /* Quita la reducción usada en pantallas medianas. */
+    margin: 10px auto 0; /* Deja espacio arriba y centra la ilustración. */
+  } /* Terminan los ajustes de la ilustración móvil. */
+
+  .orbit { /* Ajusta el primer óvalo decorativo. */
+    width: 240px; /* Reduce su ancho. */
+    height: 240px; /* Reduce su alto. */
+  } /* Terminan los ajustes del primer óvalo. */
+
+  .orbit-two { /* Ajusta el segundo óvalo decorativo. */
+    width: 300px; /* Reduce su ancho. */
+    height: 205px; /* Reduce su alto. */
+  } /* Terminan los ajustes del segundo óvalo. */
+
+  .flower-one { /* Ajusta la primera flor en móviles. */
+    left: 48px; /* Acerca la flor al lado izquierdo. */
+    top: 63px; /* Ajusta la distancia desde arriba. */
+    font-size: 5.7rem; /* Reduce el tamaño de la flor. */
+  } /* Terminan los ajustes de la primera flor. */
+
+  .flower-two { /* Ajusta la segunda flor en móviles. */
+    right: 37px; /* Ajusta la distancia desde la derecha. */
+    bottom: 45px; /* Ajusta la distancia desde abajo. */
+    font-size: 4.8rem; /* Reduce el tamaño de la flor. */
+  } /* Terminan los ajustes de la segunda flor. */
+
+  .flower-three { /* Ajusta la tercera flor en móviles. */
+    left: 32px; /* Ajusta la distancia desde la izquierda. */
+    bottom: 40px; /* Ajusta la distancia desde abajo. */
+    font-size: 3.5rem; /* Reduce el tamaño de la flor. */
+  } /* Terminan los ajustes de la tercera flor. */
+
+  .moon { /* Ajusta la luna decorativa en móviles. */
+    right: 42px; /* Ajusta la distancia desde la derecha. */
+    top: 20px; /* Ajusta la distancia desde arriba. */
+    font-size: 2.5rem; /* Reduce el tamaño de la luna. */
+  } /* Terminan los ajustes de la luna móvil. */
+
+  .label-top { /* Ajusta la etiqueta decorativa superior. */
+    left: 10px; /* La acerca al lado izquierdo. */
+    top: 5px; /* La acerca al borde superior. */
+  } /* Terminan los ajustes de la etiqueta superior. */
+
+  .label-bottom { /* Ajusta la etiqueta decorativa inferior. */
+    right: 0; /* La alinea con el borde derecho. */
+    bottom: 8px; /* La acerca al borde inferior. */
+  } /* Terminan los ajustes de la etiqueta inferior. */
+
+  .section-pad { /* Ajusta el espacio interior de las secciones. */
+    padding: 56px 22px; /* Reduce el espacio vertical y define 22 píxeles a los lados. */
+  } /* Terminan los ajustes de secciones móviles. */
+
+  .intro-strip h2 { /* Ajusta el título de la franja introductoria. */
+    font-size: 2.25rem; /* Define el tamaño del título en móviles. */
+  } /* Termina el ajuste del título introductorio. */
+
+  .section-heading { /* Cambia el encabezado de sección en móviles. */
+    display: block; /* Apila el título y la descripción. */
+    margin-bottom: 25px; /* Deja espacio debajo del encabezado. */
+  } /* Terminan los ajustes del encabezado móvil. */
+
+  .section-heading > p { /* Ajusta la descripción del encabezado. */
+    margin-top: 13px; /* Deja espacio encima de la descripción. */
+  } /* Termina el ajuste de la descripción. */
+
+  .destination-grid { /* Cambia la cuadrícula de destinos para móviles. */
+    grid-template-columns: 1fr; /* Muestra una sola columna. */
+    gap: 12px; /* Deja 12 píxeles entre tarjetas. */
+  } /* Terminan los ajustes de la cuadrícula de destinos. */
+
+  .destination-card { /* Ajusta las tarjetas de destino para móviles. */
+    min-height: 220px; /* Reduce su altura mínima. */
+    padding: 20px; /* Reduce el espacio interior. */
+  } /* Terminan los ajustes de tarjetas. */
+
+  .card-symbol { /* Ajusta el símbolo decorativo de las tarjetas. */
+    font-size: 2.2rem; /* Reduce su tamaño. */
+    margin: 0 0 4px; /* Quita espacio arriba y deja cuatro píxeles debajo. */
+  } /* Terminan los ajustes del símbolo. */
+
+  .destination-card h3 { /* Ajusta el título de las tarjetas. */
+    font-size: 1.6rem; /* Reduce el tamaño del título. */
+  } /* Terminan los ajustes del título. */
+
+  .destination-card p { /* Ajusta el texto de las tarjetas. */
+    max-width: 330px; /* Limita el ancho del párrafo. */
+  } /* Termina el ajuste del texto de tarjeta. */
+
+  .quote-band { /* Ajusta la franja de cita en móviles. */
+    padding: 48px 20px; /* Reduce el espacio interior. */
+  } /* Terminan los ajustes de la cita. */
+
+  .site-footer { /* Cambia la cuadrícula del pie para móviles. */
+    grid-template-columns: 1fr; /* Apila todo en una sola columna. */
+    gap: 15px; /* Deja espacio entre los elementos. */
+    padding: 30px 22px 22px; /* Ajusta el espacio interior. */
+  } /* Terminan los ajustes del pie móvil. */
+
+  .site-footer > p { /* Ajusta los párrafos directos del pie. */
+    grid-row: auto; /* Deja que Grid ubique cada párrafo automáticamente. */
+  } /* Termina el ajuste de los párrafos. */
+
+  .footer-links { /* Ajusta los enlaces del pie para móviles. */
+    grid-column: 1; /* Ubica los enlaces en la primera columna. */
+    grid-row: auto; /* Deja que Grid determine su fila. */
+    flex-wrap: wrap; /* Permite que los enlaces pasen a otra línea. */
+    gap: 16px; /* Define el espacio entre enlaces. */
+  } /* Terminan los ajustes de enlaces del pie. */
+
+  .disclaimer { /* Ajusta la nota legal del pie. */
+    grid-column: 1; /* Hace que la nota ocupe la única columna. */
+  } /* Termina el ajuste de la nota legal. */
+
+  .page-hero { /* Ajusta las cabeceras interiores para móviles. */
+    min-height: 300px; /* Reduce la altura mínima. */
+    padding: 55px 23px 48px; /* Define el espacio interior móvil. */
+  } /* Terminan los ajustes de cabecera. */
+
+  .page-hero h1 { /* Ajusta el título de la cabecera interior. */
+    font-size: clamp(3rem, 13vw, 4.5rem); /* Adapta el tamaño al ancho móvil. */
+    position: relative; /* Permite controlar el orden visual del título. */
+    z-index: 1; /* Coloca el título delante de la decoración. */
+  } /* Terminan los ajustes del título interior. */
+
+  .page-hero > p:not(.eyebrow) { /* Ajusta el párrafo de la cabecera. */
+    font-size: .9rem; /* Reduce el tamaño del texto. */
+    max-width: 90%; /* Limita el ancho al 90 % del contenedor. */
+    position: relative; /* Permite controlar su capa visual. */
+    z-index: 1; /* Coloca el texto delante de la decoración. */
+  } /* Terminan los ajustes del párrafo de cabecera. */
+
+  .page-deco { /* Ajusta el adorno de la cabecera. */
+    font-size: 6rem; /* Reduce el tamaño del adorno. */
+    right: 4%; /* Lo acerca al borde derecho. */
+    top: 20px; /* Lo acerca a la parte superior. */
+    opacity: .35; /* Lo hace más transparente. */
+  } /* Terminan los ajustes del adorno. */
+
+  .editorial-layout { /* Cambia el diseño editorial en móviles. */
+    display: block; /* Apila su contenido en un solo bloque. */
+    padding: 52px 23px; /* Añade espacio interior. */
+  } /* Terminan los ajustes editoriales móviles. */
+
+  .editorial-side { /* Ajusta la columna decorativa lateral. */
+    display: none; /* Oculta la columna lateral en móviles. */
+  } /* Terminan los ajustes de la columna lateral. */
+
+  .editorial-content h2, /* Selecciona títulos editoriales. */
+  .music-feature-copy h2, /* Selecciona el título del bloque musical. */
+  .submit-copy h2 { /* Selecciona el título del bloque de envío. */
+    font-size: 2.25rem; /* Define un tamaño adecuado para móviles. */
+  } /* Terminan los ajustes de estos títulos. */
+
+  .editorial-content .lead { /* Ajusta el párrafo introductorio editorial. */
+    font-size: 1.1rem; /* Reduce su tamaño para móviles. */
+  } /* Termina el ajuste del texto principal. */
+
+  .music-feature { /* Cambia el bloque musical para móviles. */
+    grid-template-columns: 1fr; /* Apila ilustración y texto en una columna. */
+  } /* Terminan los ajustes del bloque musical. */
+
+  .record-art { /* Ajusta el área ilustrada del disco. */
+    min-height: 250px; /* Reduce la altura mínima. */
+  } /* Termina el ajuste de la ilustración del disco. */
+
+  .record { /* Ajusta el disco en móviles. */
+    width: 170px; /* Reduce el ancho del disco. */
+    height: 170px; /* Reduce el alto del disco. */
+  } /* Terminan los ajustes del disco. */
+
+  .music-feature-copy { /* Ajusta el texto del bloque musical. */
+    padding: 27px 24px; /* Reduce el espacio interior. */
+  } /* Terminan los ajustes del texto musical. */
+
+  .three-cards { /* Cambia la cuadrícula de tres tarjetas. */
+    grid-template-columns: 1fr; /* Apila las tarjetas en una sola columna. */
+  } /* Terminan los ajustes de las tarjetas. */
+
+  .mini-card { /* Ajusta las tarjetas pequeñas en móviles. */
+    padding: 22px; /* Reduce el espacio interior. */
+  } /* Termina el ajuste de tarjetas pequeñas. */
+
+  .project-row { /* Cambia la distribución de cada fila de proyecto. */
+    grid-template-columns: 28px 58px 1fr; /* Usa columnas para índice, símbolo y texto. */
+    gap: 12px; /* Reduce el espacio entre columnas. */
+    padding: 23px 0; /* Reduce el espacio vertical de cada fila. */
+  } /* Terminan los ajustes de filas de proyecto. */
+
+  .project-symbol { /* Ajusta el cuadro del símbolo de proyecto. */
+    width: 55px; /* Reduce el ancho. */
+    height: 58px; /* Reduce el alto. */
+    font-size: 1.8rem; /* Reduce el tamaño del símbolo. */
+  } /* Terminan los ajustes del símbolo. */
+
+  .project-index { /* Ajusta el número de índice del proyecto. */
+    font-size: .95rem; /* Reduce el tamaño del índice. */
+  } /* Termina el ajuste del índice. */
+
+  .project-copy h3 { /* Ajusta el título del proyecto. */
+    font-size: 1.45rem; /* Reduce el tamaño del título. */
+  } /* Terminan los ajustes del título. */
+
+  .project-copy p:not(.eyebrow) { /* Ajusta el párrafo del proyecto. */
+    font-size: .78rem; /* Reduce el tamaño del texto. */
+  } /* Terminan los ajustes del párrafo. */
+
+  .project-mark { /* Ajusta la marca decorativa de la fila. */
+    display: none; /* Oculta la marca en móviles. */
+  } /* Termina el ajuste de la marca. */
+
+  .tag-row span { /* Ajusta las etiquetas del proyecto. */
+    font-size: .59rem; /* Reduce el tamaño del texto. */
+  } /* Terminan los ajustes de etiquetas. */
+
+  .review-grid { /* Cambia la cuadrícula de reseñas. */
+    grid-template-columns: 1fr; /* Muestra las reseñas en una sola columna. */
+  } /* Terminan los ajustes de reseñas. */
+
+  .review-card, /* Selecciona todas las tarjetas de reseña. */
+  .review-card:last-child { /* También selecciona explícitamente la última tarjeta. */
+    grid-column: auto; /* Deja que cada tarjeta ocupe su columna normal. */
+    min-height: unset; /* Quita la altura mínima fijada para pantallas grandes. */
+    padding: 22px; /* Reduce el espacio interior. */
+  } /* Terminan los ajustes de tarjetas de reseña. */
+
+  .review-text { /* Ajusta el texto de la reseña. */
+    font-size: 1.04rem; /* Reduce ligeramente el tamaño. */
+  } /* Termina el ajuste del texto de reseña. */
+
+  .submit-panel { /* Cambia el panel de envío para móviles. */
+    grid-template-columns: 1fr; /* Apila decoración y texto en una columna. */
+    padding: 30px 23px; /* Reduce el espacio interior. */
+    gap: 20px; /* Reduce el espacio entre los elementos. */
+  } /* Terminan los ajustes del panel. */
+
+  .submit-decoration { /* Ajusta el círculo decorativo del panel. */
+    width: 90px; /* Reduce el ancho del círculo. */
+    height: 90px; /* Reduce el alto del círculo. */
+    font-size: 3.8rem; /* Reduce el tamaño del símbolo. */
+  } /* Terminan los ajustes de la decoración. */
+
+  .submit-copy h2 { /* Ajusta el título del panel. */
+    font-size: 2rem; /* Reduce el tamaño del título. */
+  } /* Terminan los ajustes del título del panel. */
+
+  .filter-row { /* Ajusta la fila de filtros. */
+    gap: 7px; /* Reduce el espacio entre filtros. */
+  } /* Terminan los ajustes de la fila de filtros. */
+
+  .filter-button { /* Ajusta los botones de filtro. */
+    font-size: .69rem; /* Reduce el tamaño de letra. */
+    padding: 8px 12px; /* Reduce el espacio interior. */
+  } /* Terminan los ajustes de los botones. */
+} /* Terminan los estilos para móviles. */
+
+@media (prefers-reduced-motion: reduce) { /* Detecta si el dispositivo solicita reducir movimiento. */
+  html { /* Ajusta el desplazamiento de la página. */
+    scroll-behavior: auto; /* Desactiva el desplazamiento suave. */
+  } /* Termina el ajuste de HTML. */
+
+  *, /* Selecciona todos los elementos. */
+  *::before, /* Selecciona los elementos decorativos before. */
+  *::after { /* Selecciona los elementos decorativos after. */
+    transition: none !important; /* Desactiva las transiciones. */
+    animation: none !important; /* Desactiva las animaciones. */
+  } /* Terminan los ajustes de movimiento reducido. */
+} /* Termina la regla de accesibilidad. */
+
+/* =========================================
+   ISAFLOWERS UNIVERSE
+   Rediseño: Editorial + Fan Universe
+   Pegar al final de styles.css
+========================================= */ /* Identifica el bloque de estilos adicionales del rediseño. */
+
+:root { /* Define valores globales que se pueden reutilizar en las reglas siguientes. */
+  --plum: #35152F; /* Actualiza el tono ciruela principal. */
+  --wine: #702B4B; /* Define un tono vino. */
+  --pink: #E88EBA; /* Actualiza el rosado principal. */
+  --lilac: #B8A1D9; /* Actualiza el lila. */
+  --gold: #D5B477; /* Define un tono dorado. */
+  --ivory: #F7F0E8; /* Define un tono marfil. */
+  --white: #FFFDFB; /* Define un blanco cálido. */
+  --ink: #321C32; /* Actualiza el color principal del texto. */
+  --muted: #786A78; /* Actualiza el color secundario del texto. */
+  --line: #E2D2DC; /* Actualiza el color de bordes y divisores. */
+} /* Terminan las variables del rediseño. */
+
+/* Base */ /* Marca los estilos generales que siguen. */
+body { /* Actualiza el cuerpo de la página. */
+  background-color: var(--ivory); /* Usa el tono marfil como fondo. */
+  color: var(--ink); /* Usa el nuevo color principal para el texto. */
+} /* Terminan los estilos base del cuerpo. */
+
+/* Navegación oscura */ /* Marca los estilos de la barra y el menú. */
+.site-header { /* Actualiza la barra superior. */
+  background: rgba(53, 21, 47, 0.97); /* Define un fondo ciruela oscuro casi opaco. */
+  border-bottom: 1px solid #65425D; /* Cambia el borde inferior a un tono ciruela más claro. */
+  color: var(--white); /* Usa el blanco cálido como color de texto. */
+} /* Terminan los estilos de la barra. */
+
+.brand-mark { /* Actualiza el símbolo de la marca. */
+  color: var(--pink); /* Usa el nuevo rosado principal. */
+} /* Termina el estilo del símbolo. */
+
+.brand small { /* Actualiza el texto pequeño de la marca. */
+  color: #D7BFD2; /* Lo pinta de lila rosado claro. */
+} /* Termina el estilo del texto pequeño. */
+
+.main-nav a { /* Actualiza los enlaces de navegación. */
+  color: #EAD9E7; /* Los pinta de lila muy claro. */
+} /* Termina el estilo base de los enlaces. */
+
+.main-nav a:hover, /* Selecciona el enlace bajo el cursor. */
+.main-nav a.active { /* Selecciona el enlace de la página actual. */
+  color: #F3B8D2; /* Pinta ambos estados de rosado claro. */
+} /* Terminan los estilos de interacción. */
+
+.main-nav a.active::after { /* Actualiza la línea del enlace activo. */
+  background: var(--pink); /* Usa el rosado principal. */
+} /* Termina el estilo del indicador activo. */
+
+.menu-toggle span { /* Actualiza las líneas del icono del menú. */
+  background: var(--white); /* Las pinta de blanco cálido. */
+} /* Termina el estilo del icono. */
+
+/* Portada: oscura, elegante y con profundidad */ /* Describe los estilos nuevos para la portada. */
+.hero { /* Actualiza el fondo y el texto de la portada. */
+  background: /* Inicia un fondo formado por varios degradados. */
+    radial-gradient( /* Crea el primer resplandor circular. */
+      ellipse at 80% 20%, /* Ubica el resplandor hacia la parte superior derecha. */
+      #75415F 0%, /* Define el color inicial del resplandor. */
+      transparent 32% /* Hace transparente el resplandor después del 32 %. */
+    ), /* Termina el primer degradado radial. */
+    radial-gradient( /* Crea un segundo resplandor circular. */
+      ellipse at 8% 90%, /* Ubica el resplandor abajo a la izquierda. */
+      #55304F 0%, /* Define el color inicial del segundo resplandor. */
+      transparent 34% /* Hace transparente el segundo resplandor después del 34 %. */
+    ), /* Termina el segundo degradado radial. */
+    linear-gradient( /* Crea el degradado base de la portada. */
+      125deg, /* Inclina el degradado 125 grados. */
+      var(--plum), /* Usa el color ciruela al inicio. */
+      #45203F 62%, /* Pasa a un ciruela más claro en el 62 % del recorrido. */
+      #2B1835 /* Termina con un ciruela muy oscuro. */
+    ); /* Termina el fondo compuesto. */
+  color: #FFF8FC; /* Define un texto blanco rosado para la portada. */
+} /* Terminan los estilos de la portada. */
+
+.hero .eyebrow, /* Selecciona la etiqueta pequeña de la portada. */
+.hero .art-label { /* También selecciona las etiquetas de la ilustración. */
+  color: #E9B9D0; /* Pinta las etiquetas de rosado claro. */
+} /* Terminan los estilos de las etiquetas. */
+
+.hero h1 em { /* Estiliza el texto enfatizado dentro del título de portada. */
+  color: #F0A9CB; /* Pinta el texto de rosado claro. */
+} /* Termina el estilo del texto enfatizado. */
+
+.hero-intro { /* Actualiza el párrafo introductorio de la portada. */
+  color: #EADBE7; /* Lo pinta de lila claro para que contraste con el fondo oscuro. */
+} /* Termina el estilo de la introducción. */
+
+.independent-note { /* Actualiza la nota de independencia. */
+  color: #CBB4C9; /* La pinta de lila rosado claro. */
+} /* Termina el estilo de la nota. */
+
+.orbit { /* Actualiza el borde del primer óvalo decorativo. */
+  border-color: #9D648A; /* Cambia el borde a malva. */
+} /* Termina el estilo del primer óvalo. */
+
+.orbit-two { /* Actualiza el borde del segundo óvalo decorativo. */
+  border-color: #754F7C; /* Cambia el borde a ciruela claro. */
+} /* Termina el estilo del segundo óvalo. */
+
+.moon { /* Actualiza el color de la luna. */
+  color: var(--gold); /* Usa el tono dorado definido arriba. */
+} /* Termina el estilo de la luna. */
+
+.flower-one { /* Actualiza el color de la primera flor. */
+  color: var(--pink); /* Usa el rosado principal. */
+} /* Termina el estilo de la primera flor. */
+
+.flower-two { /* Actualiza el color de la segunda flor. */
+  color: var(--lilac); /* Usa el lila definido arriba. */
+} /* Termina el estilo de la segunda flor. */
+
+.flower-three { /* Actualiza el color de la tercera flor. */
+  color: #F1C4D6; /* La pinta de rosado pálido. */
+} /* Termina el estilo de la tercera flor. */
+
+/* Botones */ /* Marca los estilos de botones del rediseño. */
+.button-primary { /* Actualiza el botón principal. */
+  background: var(--pink); /* Usa el rosado principal como fondo. */
+  color: var(--plum); /* Usa ciruela para el texto. */
+  border: 1px solid var(--pink); /* Añade un borde del mismo rosado. */
+} /* Terminan los estilos del botón principal. */
+
+.button-primary:hover { /* Define el aspecto del botón principal al pasar el cursor. */
+  background: #F4B4D2; /* Aclara el fondo rosado. */
+} /* Termina el estilo al pasar el cursor. */
+
+.button-dark { /* Actualiza el botón oscuro. */
+  background: var(--plum); /* Usa ciruela como fondo. */
+  color: var(--white); /* Usa blanco cálido para el texto. */
+} /* Terminan los estilos del botón oscuro. */
+
+.text-link { /* Actualiza la línea inferior de los enlaces de texto. */
+  border-color: var(--pink); /* Usa el rosado principal para el borde. */
+} /* Termina el estilo de los enlaces de texto. */
+
+/* Introducciones claras */ /* Marca los estilos de las secciones introductorias. */
+.intro-strip { /* Actualiza la franja introductoria. */
+  background: var(--ivory); /* Usa el color marfil como fondo. */
+  color: var(--plum); /* Usa ciruela para el texto. */
+} /* Terminan los estilos de la franja. */
+
+.intro-strip > p:last-child { /* Actualiza el último párrafo directo de la franja. */
+  color: var(--muted); /* Usa el nuevo color secundario. */
+} /* Termina el estilo del párrafo. */
+
+.section-heading h2 span { /* Actualiza la parte destacada del título de sección. */
+  color: #B77A9E; /* La pinta de rosado malva. */
+} /* Termina el estilo del texto destacado. */
+
+/* Tarjetas: cada sección con un matiz distinto */ /* Marca los estilos de las tarjetas. */
+.explore { /* Clase de la sección que contiene las tarjetas de exploración. */
+  background: #F0E5EC; /* Define un fondo lila rosado claro. */
+} /* Termina el estilo de la sección. */
+
+.destination-card { /* Actualiza el estilo base de las tarjetas de destino. */
+  border: 1px solid #D8C3D2; /* Cambia el borde a lila rosado. */
+  box-shadow: 0 9px 25px rgba(53, 21, 47, 0.06); /* Añade una sombra tenue. */
+  transition: /* Inicia la transición de los efectos interactivos. */
+    transform 0.25s ease, /* Suaviza el movimiento durante .25 segundos. */
+    box-shadow 0.25s ease; /* Suaviza el cambio de sombra durante .25 segundos. */
+} /* Terminan los estilos actualizados de las tarjetas. */
+
+.destination-card:hover { /* Actualiza la interacción de las tarjetas. */
+  transform: translateY(-5px); /* Sube la tarjeta cinco píxeles. */
+  box-shadow: 0 16px 34px rgba(53, 21, 47, 0.13); /* Aumenta la sombra al pasar el cursor. */
+} /* Terminan los efectos de las tarjetas. */
+
+.card-bio { /* Actualiza el fondo de la tarjeta de biografía. */
+  background: #FFF9F7; /* Usa un blanco cálido. */
+} /* Termina el estilo de biografía. */
+
+.card-music { /* Actualiza el fondo de la tarjeta de música. */
+  background: #E9E0F2; /* Usa lila claro. */
+} /* Termina el estilo de música. */
+
+.card-projects { /* Actualiza el fondo de la tarjeta de proyectos. */
+  background: #F2E5D9; /* Usa un tono crema. */
+} /* Termina el estilo de proyectos. */
+
+.card-community { /* Actualiza el fondo de la tarjeta de comunidad. */
+  background: #F2DCE7; /* Usa rosado pálido. */
+} /* Termina el estilo de comunidad. */
+
+.card-number { /* Actualiza el color del número de tarjeta. */
+  color: #80647D; /* Usa un tono ciruela grisáceo. */
+} /* Termina el estilo del número. */
+
+.card-symbol { /* Actualiza el color del símbolo de tarjeta. */
+  color: #9D5B85; /* Usa rosado ciruela. */
+} /* Termina el estilo del símbolo. */
+
+.destination-card h3 { /* Actualiza el color del título de cada tarjeta. */
+  color: var(--plum); /* Usa el nuevo ciruela principal. */
+} /* Termina el estilo del título. */
+
+.destination-card p { /* Actualiza el color del párrafo de cada tarjeta. */
+  color: #716271; /* Usa un tono gris ciruela. */
+} /* Termina el estilo del párrafo. */
+
+.card-arrow { /* Actualiza el borde del enlace de tarjeta. */
+  border-color: #C886A8; /* Usa rosado malva para la línea. */
+} /* Termina el estilo del enlace. */
+
+/* Franja decorativa */ /* Marca los estilos decorativos de la cita. */
+.quote-band { /* Actualiza la franja de cita. */
+  position: relative; /* Permite posicionar adornos dentro de la franja. */
+  overflow: hidden; /* Recorta los adornos que sobresalgan. */
+  background: var(--plum); /* Usa ciruela como fondo. */
+  color: #FFF8FC; /* Usa blanco rosado para el texto. */
+} /* Terminan los estilos de la franja. */
+
+.quote-band::before, /* Crea el adorno decorativo antes del contenido. */
+.quote-band::after { /* Crea el adorno decorativo después del contenido. */
+  content: "✧  ✿  ✦"; /* Muestra una secuencia de símbolos decorativos. */
+  position: absolute; /* Permite ubicar los adornos en los bordes. */
+  color: #D89BBB; /* Pinta los símbolos de rosado apagado. */
+  opacity: 0.2; /* Hace que los símbolos sean tenues. */
+  font-size: 2.5rem; /* Define el tamaño de los símbolos. */
+  letter-spacing: 0.4rem; /* Separa los símbolos. */
+  pointer-events: none; /* Evita que los adornos bloqueen clics. */
+} /* Terminan los estilos comunes de los adornos. */
+
+.quote-band::before { /* Posiciona el adorno anterior al contenido. */
+  left: -10px; /* Lo desplaza un poco fuera del borde izquierdo. */
+  top: 10px; /* Lo ubica cerca del borde superior. */
+} /* Termina el posicionamiento del adorno superior. */
+
+.quote-band::after { /* Posiciona el adorno posterior al contenido. */
+  right: -10px; /* Lo desplaza un poco fuera del borde derecho. */
+  bottom: 5px; /* Lo ubica cerca del borde inferior. */
+} /* Termina el posicionamiento del adorno inferior. */
+
+.quote-flower { /* Actualiza el color de la flor de la cita. */
+  color: var(--pink); /* Usa el rosado principal. */
+} /* Termina el estilo de la flor. */
+
+.quote-credit { /* Actualiza el color de la atribución de la cita. */
+  color: #D9BAD6; /* Usa lila claro. */
+} /* Termina el estilo de la atribución. */
+
+/* Cabeceras de páginas interiores */ /* Marca los estilos para las páginas internas. */
+.page-hero { /* Actualiza el fondo y color de la cabecera interior. */
+  background: /* Inicia un fondo compuesto por varios degradados. */
+    radial-gradient( /* Crea un resplandor circular. */
+      circle at 88% 18%, /* Ubica el resplandor arriba y a la derecha. */
+      #EAD7E9 0%, /* Define el color inicial del resplandor. */
+      transparent 26% /* Hace transparente el resplandor después del 26 %. */
+    ), /* Termina el degradado radial. */
+    linear-gradient( /* Crea el degradado base de la cabecera. */
+      115deg, /* Inclina el degradado 115 grados. */
+      var(--ivory), /* Usa marfil al inicio. */
+      #FFFAF7 58%, /* Pasa a blanco cálido a mitad del recorrido. */
+      #F0E3ED /* Termina con lila rosado. */
+    ); /* Termina el fondo compuesto. */
+  color: var(--plum); /* Pinta el texto de ciruela. */
+} /* Terminan los estilos de la cabecera interior. */
+
+.page-hero h1 em { /* Actualiza el énfasis dentro del título interior. */
+  color: #B77A9E; /* Pinta el texto enfatizado de rosado malva. */
+} /* Termina el estilo del texto enfatizado. */
+
+.page-hero-music { /* Define el fondo especial para la página de música. */
+  background: linear-gradient( /* Crea un degradado para esta cabecera. */
+    115deg, /* Inclina el degradado. */
+    #E6D9F0, /* Empieza con lila. */
+    #FBF6F8 65%, /* Pasa a blanco rosado. */
+    #F4DFE9 /* Termina con rosado pálido. */
+  ); /* Termina el degradado de música. */
+} /* Termina el fondo de música. */
+
+.page-hero-projects { /* Define el fondo especial para la página de proyectos. */
+  background: linear-gradient( /* Crea un degradado para esta cabecera. */
+    115deg, /* Inclina el degradado. */
+    #EAD9CB, /* Empieza con crema tostado. */
+    #FFF9F4 65%, /* Pasa a blanco cálido. */
+    #EAD9E7 /* Termina con lila rosado. */
+  ); /* Termina el degradado de proyectos. */
+} /* Termina el fondo de proyectos. */
+
+.page-hero-community { /* Define el fondo especial para la página de comunidad. */
+  background: linear-gradient( /* Crea un degradado para esta cabecera. */
+    115deg, /* Inclina el degradado. */
+    #F0D9E5, /* Empieza con rosado claro. */
+    #FFF8F6 65%, /* Pasa a blanco cálido. */
+    #E4D9EF /* Termina con lila claro. */
+  ); /* Termina el degradado de comunidad. */
+} /* Termina el fondo de comunidad. */
+
+.page-deco { /* Actualiza el adorno de las cabeceras interiores. */
+  color: #B77A9E; /* Pinta el adorno de rosado malva. */
+  opacity: 0.45; /* Ajusta su transparencia. */
+} /* Terminan los estilos del adorno. */
+
+/* Biografía y línea de tiempo */ /* Marca los estilos de la sección biográfica. */
+.editorial-layout { /* Actualiza el fondo del diseño editorial. */
+  background: var(--white); /* Usa el blanco cálido definido en :root. */
+} /* Termina el estilo del fondo editorial. */
+
+.side-number { /* Actualiza el color del número lateral. */
+  color: #B77A9E; /* Usa rosado malva. */
+} /* Termina el estilo del número. */
+
+.vertical-label { /* Actualiza el color de la etiqueta vertical. */
+  color: #957B91; /* Usa lila grisáceo. */
+} /* Termina el estilo de la etiqueta. */
+
+.editorial-content .lead { /* Actualiza el color del texto introductorio editorial. */
+  color: #6B526A; /* Usa ciruela grisáceo. */
+} /* Termina el estilo del texto principal. */
+
+.fact-note { /* Actualiza el aspecto de la nota destacada. */
+  background: #F6E7EE; /* Usa un fondo rosado pálido. */
+  border-left: 4px solid #D184A9; /* Engrosa y cambia el color del borde izquierdo. */
+} /* Terminan los estilos de la nota. */
+
+.fact-note > span { /* Actualiza el color del icono de la nota. */
+  color: #A65F84; /* Usa rosado oscuro. */
+} /* Termina el estilo del icono. */
+
+.timeline { /* Actualiza el color de la línea de tiempo. */
+  border-left-color: #D9AFC7; /* Cambia el color de la línea vertical. */
+} /* Termina el estilo de la línea. */
+
+.timeline-dot { /* Actualiza el punto de cada evento de la cronología. */
+  background: #C17BA0; /* Cambia el color del centro. */
+  border-color: #F6DCE8; /* Cambia el color del borde. */
+} /* Terminan los estilos del punto. */
+
+.timeline-item small { /* Actualiza el texto pequeño de los eventos. */
+  color: #9A5077; /* Usa rosado oscuro. */
+} /* Termina el estilo del texto pequeño. */
+
+/* Música */ /* Marca los estilos específicos de la sección musical. */
+.music-feature { /* Actualiza el fondo del bloque musical. */
+  background: #EEE4F1; /* Usa un fondo lila rosado. */
+} /* Termina el fondo del bloque musical. */
+
+.record-art { /* Actualiza el fondo del área ilustrada del disco. */
+  background: radial-gradient( /* Crea un degradado radial. */
+    circle at 50% 45%, /* Ubica el centro del degradado casi en el centro del área. */
+    #D7C0E2, /* Define el color lila claro del centro. */
+    #8D6A9B /* Define el color lila oscuro de los bordes. */
+  ); /* Termina el degradado radial. */
+} /* Termina el fondo de la ilustración. */
+
+.record { /* Actualiza los colores de los surcos del disco. */
+  background: repeating-radial-gradient( /* Crea anillos radiales repetidos para imitar un vinilo. */
+    circle, /* Hace que los anillos sean circulares. */
+    #24182B 0 2px, /* Define el primer tramo oscuro de cada anillo. */
+    #47304E 3px 4px /* Define el siguiente tramo, un poco más claro. */
+  ); /* Termina el patrón de surcos. */
+} /* Terminan los estilos del disco. */
+
+.record::before { /* Actualiza la etiqueta central del disco. */
+  background: var(--pink); /* Usa el rosado principal como fondo. */
+} /* Termina el estilo de la etiqueta. */
+
+.record-flower { /* Actualiza el color de la flor junto al disco. */
+  color: #F8E8EF; /* La pinta de blanco rosado. */
+} /* Termina el estilo de la flor. */
+
+.mini-card { /* Actualiza el fondo y el borde de las tarjetas pequeñas. */
+  background: var(--white); /* Usa el blanco cálido. */
+  border-color: var(--line); /* Usa el color global de línea. */
+} /* Terminan los estilos de las tarjetas. */
+
+.mini-icon { /* Actualiza el color de los iconos pequeños. */
+  color: #A75D83; /* Usa rosado oscuro. */
+} /* Termina el estilo del icono. */
+
+/* Proyectos */ /* Marca los estilos de la sección de proyectos. */
+.project-list { /* Actualiza el borde superior de la lista. */
+  border-top-color: var(--line); /* Usa el color global de línea. */
+} /* Termina el estilo de la lista. */
+
+/* Comunidad y reseñas */ /* Marca los estilos de la comunidad y sus reseñas. */
+.demo-warning { /* Actualiza el aspecto de la nota de demostración. */
+  color: #755E76; /* Cambia el color del texto a ciruela grisáceo. */
+  background: #F5E9F0; /* Cambia el fondo a rosado claro. */
+} /* Terminan los estilos de la nota. */
+
+.demo-warning span { /* Actualiza el color del icono de advertencia. */
+  color: #A65B83; /* Pinta el icono de rosado oscuro. */
+} /* Termina el estilo del icono. */
+
+.submit-panel { /* Actualiza el fondo y borde del panel de envío. */
+  background: var(--plum); /* Usa el ciruela principal. */
+  border: 1px solid #65425D; /* Añade un borde ciruela más claro. */
+} /* Terminan los estilos del panel. */
+
+.submit-decoration { /* Actualiza el color y borde de la decoración circular. */
+  color: #E8A7C8; /* Pinta el símbolo de rosado claro. */
+  border-color: #8A5D7D; /* Cambia el borde a ciruela rosado. */
+} /* Terminan los estilos de la decoración. */
+
+.submit-copy .eyebrow { /* Actualiza el color de la etiqueta del panel. */
+  color: #E8A7C8; /* La pinta de rosado claro. */
+} /* Termina el estilo de la etiqueta. */
+
+.submit-copy > p:not(.eyebrow) { /* Selecciona los párrafos del panel que no son etiquetas. */
+  color: #E7D7E5; /* Pinta el texto de lila muy claro. */
+} /* Termina el estilo de los párrafos. */
+
+.submit-copy .small-note { /* Actualiza el color de la nota pequeña del panel. */
+  color: #CDB8CD !important; /* Fuerza un color lila claro sobre otras reglas. */
+} /* Termina el estilo de la nota pequeña. */
+
+.filter-button { /* Actualiza el borde de los botones de filtro. */
+  border-color: #D9C5D4; /* Usa lila rosado claro. */
+} /* Termina el estilo del borde. */
+
+.filter-button.active, /* Selecciona el filtro activo. */
+.filter-button:hover { /* También selecciona el filtro bajo el cursor. */
+  background: var(--plum); /* Usa ciruela como fondo. */
+  color: var(--white); /* Usa blanco cálido para el texto. */
+  border-color: var(--plum); /* Hace que el borde combine con el fondo. */
+} /* Terminan los estilos de interacción de filtros. */
+
+.review-card { /* Actualiza el fondo y el borde de las reseñas. */
+  background: #FFFAF7; /* Usa un blanco cálido. */
+  border-color: var(--line); /* Usa el color global de línea. */
+} /* Terminan los estilos de las reseñas. */
+
+.heart { /* Actualiza el color del corazón de las reseñas. */
+  color: #C16E99; /* Pinta el corazón de rosado oscuro. */
+} /* Termina el estilo del corazón. */
+
+/* Pie de página claro */ /* Marca los estilos del pie de página del rediseño. */
+.site-footer { /* Actualiza el fondo y borde del pie de página. */
+  background: #EEE3EB; /* Usa un fondo lila rosado claro. */
+  border-top: 1px solid #D9C5D4; /* Añade un borde superior coordinado con el fondo. */
+} /* Terminan los estilos del pie. */
+
+.footer-links a { /* Actualiza el color de los enlaces del pie. */
+  color: #71566E; /* Pinta los enlaces de ciruela grisáceo. */
+} /* Termina el estilo de los enlaces. */
+
+.disclaimer { /* Actualiza los colores de la nota legal del pie. */
+  border-top-color: #D9C5D4; /* Cambia el color de su borde superior. */
+  color: #8A7588; /* Cambia el color del texto. */
+} /* Terminan los estilos de la nota legal. */
+
+/* Adaptación a móviles */ /* Marca los ajustes del rediseño para pantallas pequeñas. */
+@media (max-width: 650px) { /* Aplica los cambios cuando la pantalla mide 650 píxeles o menos. */
+  .hero { /* Actualiza el fondo de la portada móvil. */
+    background: /* Inicia un fondo compuesto para móviles. */
+      radial-gradient( /* Añade un resplandor radial. */
+        ellipse at 90% 22%, /* Lo ubica hacia la parte superior derecha. */
+        #75415F 0%, /* Define el color del centro. */
+        transparent 33% /* Hace transparente el resplandor después del 33 %. */
+      ), /* Termina el resplandor radial. */
+      linear-gradient( /* Añade el degradado oscuro principal. */
+        150deg, /* Inclina el degradado 150 grados. */
+        var(--plum), /* Empieza con ciruela. */
+        #45203F 68%, /* Pasa a otro ciruela oscuro. */
+        #2B1835 /* Termina con un tono muy oscuro. */
+      ); /* Termina el fondo compuesto móvil. */
+  } /* Termina el fondo de portada móvil. */
+
+  .site-footer { /* Mantiene el fondo del pie en móviles. */
+    background: #EEE3EB; /* Usa el mismo lila rosado claro del pie. */
+  } /* Termina el ajuste móvil del pie. */
+} /* Terminan los estilos del rediseño para móviles. */
+/* =========================================
+   NAVBAR — MEJOR CONTRASTE Y LEGIBILIDAD
+========================================= */ /* Identifica los estilos para mejorar el contraste de la navegación. */
+
+.site-header { /* Vuelve a ajustar la barra superior. */
+  background: #35152F; /* Define un fondo ciruela oscuro. */
+  color: #FFFDFB; /* Define texto blanco cálido. */
+} /* Terminan los estilos de la barra. */
+
+.brand, /* Selecciona el elemento de marca. */
+.brand-name, /* También selecciona el nombre de marca. */
+.brand small { /* También selecciona el texto pequeño de marca. */
+  color: #FFFDFB; /* Pinta esos textos de blanco cálido. */
+} /* Terminan los estilos del texto de marca. */
+
+.brand-mark { /* Ajusta el símbolo de la marca. */
+  color: #E88EBA; /* Lo pinta de rosado. */
+} /* Termina el estilo del símbolo. */
+
+.main-nav a { /* Ajusta los enlaces de la navegación. */
+  color: #F7F0E8; /* Los pinta de marfil claro. */
+  font-family: Arial, Helvetica, sans-serif; /* Usa tipografía sans serif. */
+  font-size: 0.94rem; /* Define el tamaño del texto. */
+  font-weight: 600; /* Da un peso seminegrita al texto. */
+  letter-spacing: 0.02em; /* Separa ligeramente las letras. */
+  text-decoration: none; /* Quita el subrayado. */
+  opacity: 1; /* Mantiene los enlaces completamente opacos. */
+  transition: color 0.2s ease; /* Suaviza los cambios de color. */
+} /* Terminan los estilos base de los enlaces. */
+
+.main-nav a:hover, /* Selecciona el enlace bajo el cursor. */
+.main-nav a:focus-visible { /* Selecciona el enlace enfocado con teclado. */
+  color: #F2B7D2; /* Cambia el texto a rosado claro. */
+} /* Terminan los estilos de interacción. */
+
+.main-nav a.active { /* Selecciona el enlace de la página actual. */
+  color: #F2B7D2; /* Pinta el enlace activo de rosado claro. */
+  font-weight: 700; /* Muestra el enlace activo en negrita. */
+} /* Terminan los estilos del enlace activo. */
+
+.main-nav a.active::after { /* Ajusta la línea bajo el enlace activo. */
+  background: #E88EBA; /* Pinta la línea de rosado. */
+  height: 2px; /* Define el grosor de la línea. */
+} /* Termina el estilo de la línea. */
+
+.menu-toggle { /* Ajusta el botón que abre el menú. */
+  color: #FFFDFB; /* Define un color blanco cálido para el botón. */
+  border-color: #A87598; /* Define un borde malva. */
+} /* Terminan los estilos del botón. */
+
+.menu-toggle span { /* Ajusta las líneas del icono del menú. */
+  background: #FFFDFB; /* Pinta las líneas de blanco cálido. */
+} /* Termina el estilo de las líneas. */
+
+/* Menú móvil */ /* Marca los estilos de navegación para pantallas móviles. */
+@media (max-width: 768px) { /* Aplica los cambios cuando la pantalla mide 768 píxeles o menos. */
+  .main-nav { /* Ajusta el menú desplegable móvil. */
+    background: #35152F; /* Define el fondo ciruela oscuro. */
+    border-top: 1px solid #65425D; /* Añade un borde superior más claro. */
+  } /* Terminan los estilos del menú móvil. */
+
+  .main-nav a { /* Ajusta los enlaces del menú móvil. */
+    color: #FFFDFB; /* Pinta los enlaces de blanco cálido. */
+    font-size: 1rem; /* Define el tamaño del texto. */
+    padding: 12px 16px; /* Añade espacio vertical y horizontal al enlace. */
+  } /* Terminan los estilos de los enlaces móviles. */
+
+  .main-nav a:hover, /* Selecciona el enlace bajo el cursor. */
+  .main-nav a.active { /* Selecciona el enlace activo. */
+    color: #F2B7D2; /* Pinta el texto de rosado claro. */
+    background: rgba(232, 142, 186, 0.09); /* Añade un fondo rosado muy tenue. */
+  } /* Terminan los estilos de interacción en móvil. */
+} /* Terminan los estilos del menú móvil. */
+
+.site-footer .footer-brand { /* Ajusta el contenedor de marca dentro del pie. */
+  display: flex; /* Organiza su contenido con Flexbox. */
+  align-items: center; /* Centra verticalmente el contenido. */
+  justify-content: flex-start; /* Alinea el contenido al inicio. */
+  width: fit-content; /* Hace que el ancho se adapte al contenido. */
+  margin: 0; /* Quita los márgenes. */
+  padding: 0; /* Quita el relleno. */
+  line-height: 1; /* Reduce la altura de línea. */
+} /* Terminan los estilos de la marca del pie. */
+
+.site-footer .footer-logo { /* Ajusta la imagen del logo en el pie. */
+  display: block; /* Hace que la imagen se comporte como bloque. */
+  width: 135px; /* Define el ancho del logo. */
+  max-width: 100%; /* Evita que el logo supere el ancho de su contenedor. */
+  height: auto; /* Mantiene las proporciones originales de la imagen. */
+  object-fit: contain; /* Muestra el logo completo dentro de su espacio. */
+} /* Terminan los estilos del logo del pie. */
+
+.site-footer .footer-brand + p { /* Selecciona el párrafo justo después de la marca del pie. */
+  margin-top: 2px; /* Deja dos píxeles de espacio encima. */
+} /* Termina el ajuste del párrafo. */
+
+@media (max-width: 480px) { /* Aplica estos estilos en pantallas de 480 píxeles o menos. */
+  .site-footer .footer-logo { /* Ajusta el logo del pie en móviles pequeños. */
+    width: 120px; /* Reduce el ancho del logo a 120 píxeles. */
+  } /* Terminan los ajustes del logo móvil. */
+} /* Termina esta regla para móviles pequeños. */
+
+/* Logo del encabezado / navbar */ /* Marca los estilos del logo en la barra superior. */
+.site-header .brand { /* Ajusta el contenedor de marca del encabezado. */
+  display: flex; /* Organiza el logo con Flexbox. */
+  align-items: center; /* Centra verticalmente el logo. */
+  justify-content: flex-start; /* Alinea el logo al inicio del contenedor. */
+  width: fit-content; /* Adapta el ancho al contenido. */
+  margin: 0; /* Quita los márgenes. */
+  padding: 0; /* Quita el relleno. */
+  flex-shrink: 0; /* Evita que la marca se encoja. */
+  line-height: 1; /* Reduce la altura de línea. */
+} /* Terminan los estilos de la marca del encabezado. */
+
+.site-header .navbar-logo { /* Ajusta la imagen del logo en la barra superior. */
+  display: block; /* Hace que la imagen se comporte como bloque. */
+  width: 135px; /* Define el ancho del logo. */
+  max-width: 100%; /* Evita que supere el ancho de su contenedor. */
+  height: auto; /* Mantiene las proporciones originales de la imagen. */
+  object-fit: contain; /* Muestra el logo completo dentro de su espacio. */
+} /* Terminan los estilos del logo del encabezado. */
+
+/* Ajuste del logo en móviles */ /* Marca la adaptación del logo a pantallas pequeñas. */
+@media (max-width: 480px) { /* Aplica los cambios en pantallas de 480 píxeles o menos. */
+  .site-header .navbar-logo { /* Ajusta el logo de la barra en móviles. */
+    width: 120px; /* Reduce el ancho del logo a 120 píxeles. */
+  } /* Terminan los ajustes del logo móvil. */
+} /* Termina el último bloque CSS. */

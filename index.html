@@ -1,0 +1,279 @@
+<!DOCTYPE html> <!-- Indica que el documento usa HTML5. -->
+<html lang="es"> <!-- Inicia la página e indica que su idioma es español. -->
+<head> <!-- Contiene la configuración de la página. -->
+  <meta charset="UTF-8"> <!-- Permite mostrar tildes, ñ y otros caracteres correctamente. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Ajusta la página al ancho del dispositivo. -->
+  <meta name="theme-color" content="#26152f"> <!-- Define el color de la barra del navegador en dispositivos compatibles. -->
+  <meta name="description" content="Entra a IsaFlowers Universe, un espacio de fans dedicado a Isa Garcés."> <!-- Describe la página para buscadores y vistas previas. -->
+  <title>IsaFlowers Universe</title> <!-- Define el texto de la pestaña del navegador. -->
+  <link rel="icon" type="image/png" href="img/LogoT.png"> <!-- Usa LogoT.png como icono de la pestaña. -->
+
+  <style> /* Inicia los estilos CSS. */
+    * { /* Selecciona todos los elementos de la página. */
+      box-sizing: border-box; /* Incluye el relleno y el borde dentro del tamaño del elemento. */
+      margin: 0; /* Quita los márgenes predeterminados del navegador. */
+      padding: 0; /* Quita el relleno predeterminado del navegador. */
+    } /* Terminan los estilos generales. */
+
+    body { /* Define los estilos generales del cuerpo de la página. */
+      min-height: 100vh; /* Hace que el cuerpo mida al menos la altura de la ventana. */
+      min-height: 100svh; /* Usa la altura visible de la pantalla, especialmente en móviles. */
+      overflow: hidden; /* Oculta el contenido que sobresalga de los límites del cuerpo. */
+      background: #26152f; /* Define el fondo morado oscuro. */
+      color: #fffaf8; /* Define el color claro predeterminado del texto. */
+      font-family: Georgia, "Times New Roman", serif; /* Define la tipografía principal y una alternativa. */
+    } /* Terminan los estilos del cuerpo. */
+
+    .welcome-screen { /* Clase que contiene la pantalla de bienvenida. */
+      position: relative; /* Permite posicionar el collage dentro de esta sección. */
+      display: grid; /* Activa CSS Grid para organizar el contenido. */
+      min-height: 100vh; /* Da una altura mínima igual a la ventana. */
+      min-height: 100svh; /* Usa la altura visible real de la pantalla. */
+      place-items: center; /* Centra el contenido horizontal y verticalmente. */
+      overflow: hidden; /* Recorta lo que sobresalga de esta sección. */
+      isolation: isolate; /* Mantiene las capas del fondo en un orden independiente. */
+    } /* Terminan los estilos de la pantalla de bienvenida. */
+
+    /* Collage de fondo */ /* Describe para qué sirve la siguiente clase. */
+    .welcome-gallery { /* Clase que contiene las imágenes del fondo. */
+      position: absolute; /* Coloca el collage detrás del contenido. */
+      z-index: -2; /* Envía el collage a una capa posterior. */
+      inset: 0; /* Extiende el collage hasta los cuatro bordes. */
+      display: grid; /* Organiza las imágenes mediante una cuadrícula. */
+      grid-template-columns: repeat(6, minmax(0, 1fr)); /* Crea seis columnas del mismo ancho. */
+      gap: 3px; /* Deja tres píxeles entre las imágenes. */
+      opacity: 0; /* Oculta el collage antes de que empiece la animación. */
+      animation: gallery-appears 1.2s ease forwards; /* Muestra el collage gradualmente durante 1.2 segundos. */
+    } /* Terminan los estilos del collage. */
+
+    .welcome-gallery img { /* Aplica estilos a cada imagen del collage. */
+      width: 100%; /* Hace que la imagen ocupe todo el ancho de su celda. */
+      height: 100%; /* Hace que la imagen ocupe todo el alto de su celda. */
+      min-width: 0; /* Permite que la imagen se reduzca dentro de la cuadrícula. */
+      object-fit: cover; /* Recorta la imagen para llenar su espacio sin deformarla. */
+      filter: saturate(0.82); /* Reduce un poco la intensidad de los colores. */
+    } /* Terminan los estilos de las imágenes del collage. */
+
+    /* Capa para que el texto se lea sobre las fotos */ /* Describe la capa que sigue. */
+    .welcome-screen::before { /* Crea una capa decorativa sobre el fondo. */
+      position: absolute; /* Coloca la capa dentro de la pantalla de bienvenida. */
+      z-index: -1; /* Sitúa la capa sobre el collage y detrás del contenido. */
+      inset: 0; /* Extiende la capa por toda la sección. */
+      background: linear-gradient( /* Crea un degradado encima de las fotos. */
+        90deg, /* Hace que el degradado avance de izquierda a derecha. */
+        rgba(38, 21, 47, 0.45), /* Define el morado semitransparente del lado izquierdo. */
+        rgba(38, 21, 47, 0.62), /* Define el morado más oscuro del centro. */
+        rgba(38, 21, 47, 0.45) /* Define el morado semitransparente del lado derecho. */
+      ); /* Termina la definición del degradado. */
+      content: ""; /* Permite que se muestre esta capa decorativa. */
+    } /* Terminan los estilos de la capa sobre las fotos. */
+
+    .welcome-content { /* Clase de la tarjeta con el título y el contenido. */
+      width: min(92%, 760px); /* Usa hasta el 92 % del ancho, con un máximo de 760 píxeles. */
+      padding: clamp(28px, 6vw, 58px); /* Ajusta el espacio interior según el tamaño de la pantalla. */
+      border: 1px solid rgba(255, 250, 248, 0.25); /* Añade un borde claro semitransparente. */
+      border-radius: 28px; /* Redondea las esquinas de la tarjeta. */
+      background: rgba(38, 21, 47, 0.58); /* Define un fondo morado semitransparente. */
+      text-align: center; /* Centra el texto dentro de la tarjeta. */
+      box-shadow: 0 18px 60px rgba(20, 8, 24, 0.28); /* Añade una sombra detrás de la tarjeta. */
+      backdrop-filter: blur(5px); /* Desenfoca el fondo visible detrás de la tarjeta. */
+      animation: content-appears 0.9s 0.25s ease both; /* Anima la aparición de la tarjeta con un breve retraso. */
+    } /* Terminan los estilos de la tarjeta. */
+
+    .welcome-label { /* Clase del texto introductorio sobre el título. */
+      margin-bottom: 18px; /* Deja espacio debajo del texto. */
+      color: #f2a7c3; /* Pinta el texto de rosado. */
+      font: 700 0.78rem/1.4 Arial, sans-serif; /* Define negrita, tamaño, altura de línea y tipografía. */
+      letter-spacing: 0.2em; /* Aumenta el espacio entre las letras. */
+      text-transform: uppercase; /* Muestra el texto en mayúsculas. */
+    } /* Terminan los estilos del texto introductorio. */
+
+    .welcome-content h1 { /* Estiliza el título principal dentro de la tarjeta. */
+      font-size: clamp(2.5rem, 7vw, 5.4rem); /* Ajusta el tamaño del título entre un mínimo y un máximo. */
+      line-height: 0.98; /* Ajusta la distancia vertical entre las líneas del título. */
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55); /* Añade una sombra para resaltar el título. */
+    } /* Terminan los estilos del título. */
+
+    .welcome-content h1 span { /* Estiliza el texto span dentro del título. */
+      display: block; /* Coloca ese texto en una línea nueva. */
+      color: #f2a7c3; /* Pinta ese texto de rosado. */
+    } /* Terminan los estilos del span del título. */
+
+    .welcome-description { /* Clase del párrafo que describe la página. */
+      max-width: 520px; /* Evita que el párrafo sea demasiado ancho. */
+      margin: 22px auto 30px; /* Deja espacio arriba y abajo y centra el párrafo. */
+      font: 1.08rem/1.6 Arial, sans-serif; /* Define tamaño, altura de línea y tipografía. */
+      color: rgba(255, 250, 248, 0.92); /* Aplica un color claro ligeramente transparente. */
+    } /* Terminan los estilos de la descripción. */
+
+    .enter-link { /* Clase del enlace que lleva a home.html. */
+      display: inline-flex; /* Permite centrar el texto y la flecha dentro del enlace. */
+      min-height: 52px; /* Define una altura mínima para el enlace. */
+      align-items: center; /* Centra verticalmente el contenido del enlace. */
+      justify-content: center; /* Centra horizontalmente el contenido del enlace. */
+      padding: 0 30px; /* Añade espacio a los lados del texto. */
+      border-radius: 999px; /* Redondea el enlace en forma de píldora. */
+      background: #d982ac; /* Define el fondo rosado del enlace. */
+      color: #291a30; /* Define el color oscuro del texto del enlace. */
+      font: 700 1rem Arial, sans-serif; /* Define negrita, tamaño y tipografía. */
+      text-decoration: none; /* Quita el subrayado predeterminado de los enlaces. */
+      transition: transform 0.2s ease, background 0.2s ease; /* Suaviza los cambios de posición y color. */
+    } /* Terminan los estilos del enlace de entrada. */
+
+    .enter-link:hover, /* Selecciona el enlace cuando el cursor está encima. */
+    .enter-link:focus-visible { /* Selecciona el enlace cuando se enfoca usando el teclado. */
+      transform: translateY(-3px); /* Sube el enlace tres píxeles. */
+      background: #f2a7c3; /* Cambia el fondo a un rosado más claro. */
+    } /* Terminan los efectos del enlace de entrada. */
+
+    .socials { /* Clase para organizar los enlaces de redes sociales. */
+      display: flex; /* Coloca los enlaces en una fila flexible. */
+      flex-wrap: wrap; /* Permite que los enlaces bajen a otra línea si no caben. */
+      justify-content: center; /* Centra los enlaces horizontalmente. */
+      gap: 12px; /* Deja espacio entre cada enlace. */
+      margin-top: 32px; /* Deja espacio encima de los enlaces. */
+      font-family: Arial, sans-serif; /* Usa Arial para los enlaces sociales. */
+    } /* Terminan los estilos del grupo de redes. */
+
+    .social-link { /* Clase que se aplica a cada enlace social. */
+      padding: 10px 14px; /* Añade espacio alrededor del texto del enlace. */
+      border: 1px solid rgba(255, 250, 248, 0.3); /* Dibuja un borde claro semitransparente. */
+      border-radius: 999px; /* Redondea el borde en forma de píldora. */
+      color: #fffaf8; /* Define el color claro del texto. */
+      font-size: 0.9rem; /* Define el tamaño del texto. */
+      text-decoration: none; /* Quita el subrayado predeterminado. */
+      transition: background 0.2s ease, border-color 0.2s ease; /* Suaviza los cambios de fondo y borde. */
+    } /* Terminan los estilos de cada enlace social. */
+
+    .social-link:hover, /* Selecciona el enlace cuando el cursor está encima. */
+    .social-link:focus-visible { /* Selecciona el enlace cuando se enfoca usando el teclado. */
+      border-color: #f2a7c3; /* Cambia el borde a rosado. */
+      background: rgba(242, 167, 195, 0.16); /* Añade un fondo rosado transparente. */
+    } /* Terminan los efectos de los enlaces sociales. */
+
+    .fan-note { /* Clase de la nota sobre la independencia del proyecto. */
+      margin-top: 20px; /* Deja espacio encima de la nota. */
+      color: rgba(255, 250, 248, 0.72); /* Define un color claro semitransparente. */
+      font: 0.76rem/1.5 Arial, sans-serif; /* Define tamaño, altura de línea y tipografía. */
+    } /* Terminan los estilos de la nota. */
+
+    @keyframes gallery-appears { /* Define la animación de entrada del collage. */
+      to { opacity: 1; } /* Al final de la animación, muestra el collage. */
+    } /* Termina la animación del collage. */
+
+    @keyframes content-appears { /* Define la animación de entrada de la tarjeta. */
+      from { /* Describe el inicio de la animación. */
+        opacity: 0; /* Empieza invisible. */
+        transform: translateY(16px); /* Empieza desplazada 16 píxeles hacia abajo. */
+      } /* Termina el estado inicial. */
+      to { /* Describe el final de la animación. */
+        opacity: 1; /* Termina completamente visible. */
+        transform: translateY(0); /* Termina en su posición normal. */
+      } /* Termina el estado final. */
+    } /* Termina la animación de la tarjeta. */
+
+    @media (max-width: 600px) { /* Aplica estos estilos cuando la pantalla mide 600 píxeles o menos. */
+      .welcome-gallery { /* Ajusta el collage para pantallas pequeñas. */
+        grid-template-columns: repeat(3, minmax(0, 1fr)); /* Divide el collage en tres columnas. */
+        grid-template-rows: repeat(2, minmax(0, 1fr)); /* Divide el collage en dos filas. */
+        gap: 2px; /* Reduce el espacio entre imágenes en móviles. */
+      } /* Terminan los ajustes del collage para móviles. */
+
+      .welcome-content { /* Ajusta la tarjeta de bienvenida para móviles. */
+        width: min(92%, 480px); /* Usa hasta el 92 % del ancho, con un máximo de 480 píxeles. */
+        padding: 30px 20px; /* Define el espacio interior de la tarjeta en móviles. */
+      } /* Terminan los ajustes de la tarjeta para móviles. */
+
+      .welcome-description { /* Ajusta la descripción para móviles. */
+        font-size: 0.98rem; /* Reduce un poco el tamaño de la letra. */
+      } /* Terminan los ajustes de la descripción para móviles. */
+
+      .socials { /* Ajusta el grupo de enlaces sociales para móviles. */
+        gap: 8px; /* Reduce el espacio entre los enlaces. */
+        margin-top: 26px; /* Reduce el espacio encima de los enlaces. */
+      } /* Terminan los ajustes del grupo social para móviles. */
+
+      .social-link { /* Ajusta cada enlace social para móviles. */
+        padding: 9px 11px; /* Reduce el espacio interior del enlace. */
+        font-size: 0.82rem; /* Reduce el tamaño del texto. */
+      } /* Terminan los ajustes de los enlaces para móviles. */
+    } /* Terminan los estilos para pantallas pequeñas. */
+
+    @media (prefers-reduced-motion: reduce) { /* Comprueba si el dispositivo solicita reducir el movimiento. */
+      *, /* Selecciona todos los elementos. */
+      *::before, /* Selecciona los elementos decorativos ::before. */
+      *::after { /* Selecciona los elementos decorativos ::after. */
+        animation-duration: 0.01ms !important; /* Reduce casi a cero la duración de las animaciones. */
+        animation-iteration-count: 1 !important; /* Evita que las animaciones se repitan. */
+        transition-duration: 0.01ms !important; /* Reduce casi a cero la duración de las transiciones. */
+      } /* Terminan los ajustes para reducir el movimiento. */
+    } /* Termina la regla de movimiento reducido. */
+  </style> <!-- Terminan los estilos CSS. -->
+</head> <!-- Termina la configuración de la página. -->
+
+<body> <!-- Inicia el contenido visible de la página. -->
+  <main class="welcome-screen"> <!-- Contenedor principal de la pantalla de bienvenida. -->
+    <div class="welcome-gallery" aria-hidden="true"> <!-- Contiene imágenes decorativas que no se anuncian a lectores de pantalla. -->
+      <img src="img/img7.png" alt=""> <!-- Muestra una imagen decorativa del collage. -->
+      <img src="img/img10.jpg" alt=""> <!-- Muestra otra imagen decorativa del collage. -->
+      <img src="img/DDA.jpg" alt=""> <!-- Muestra otra imagen decorativa del collage. -->
+      <img src="img/img13.jpg" alt=""> <!-- Muestra otra imagen decorativa del collage. -->
+      <img src="img/img9.jpg" alt=""> <!-- Muestra otra imagen decorativa del collage. -->
+      <img src="img/img11.jpg" alt=""> <!-- Muestra otra imagen decorativa del collage. -->
+    </div> <!-- Termina el collage de fondo. -->
+
+    <section class="welcome-content" aria-labelledby="welcome-title"> <!-- Agrupa el contenido y lo vincula con el título principal. -->
+      <p class="welcome-label">Un espacio hecho por fans</p> <!-- Muestra el texto introductorio. -->
+
+      <h1 id="welcome-title"> <!-- Inicia el título principal con el identificador welcome-title. -->
+        IsaFlowers <!-- Muestra la primera parte del nombre. -->
+        <span>Universe</span> <!-- Muestra la segunda parte, estilizada por separado en CSS. -->
+      </h1> <!-- Termina el título principal. -->
+
+      <p class="welcome-description"> <!-- Inicia el párrafo descriptivo. -->
+        Historias, música y momentos para descubrir el universo de Isa Garcés. <!-- Muestra la descripción del sitio. -->
+      </p> <!-- Termina el párrafo descriptivo. -->
+
+      <a class="enter-link" href="home.html"> <!-- Crea un enlace a home.html con los estilos de enter-link. -->
+        Entrar al universo <span aria-hidden="true">&nbsp;→</span> <!-- Muestra el texto y una flecha decorativa que se oculta a lectores de pantalla. -->
+      </a> <!-- Termina el enlace de entrada. -->
+
+      <nav class="socials" aria-label="Redes sociales"> <!-- Inicia la navegación de redes y le asigna un nombre accesible. -->
+        <!--a-->  <!--Inicio del comentario que mantiene desactivado el primer enlace social. -->
+          <!--class="social-link" -->   <!--Clase visual que tendría el enlace si estuviera activo. -->
+          <!--href="https://www.instagram.com/isagarces__/" -->   <!-- Dirección del Instagram de Isa. -->
+          <!--target="_blank"-->    <!-- Abriría el enlace en otra pestaña. -->
+         <!-- rel="noopener noreferrer">-->   <!-- Evitaría que la nueva pestaña controle la página original. -->
+         <!-- Instagram de Isa ↗-->   <!-- Texto que mostraría el enlace si estuviera activo. -->
+        <!--/a-->    <!-- Cierre del comentario del primer enlace social. -->
+
+        <!--a  -->  <!-- Inicio del comentario que mantiene desactivado el segundo enlace social. -->
+         <!-- class="social-link"-->   <!-- Clase visual que tendría el enlace si estuviera activo. -->
+         <!-- href="https://www.instagram.com/isaflowersfc/" -->  <!-- Dirección de Instagram de IsaFlowers FC. -->
+         <!-- target="_blank" -->   <!-- Abriría el enlace en otra pestaña. -->
+         <!-- rel="noopener noreferrer">-->   <!-- Evitaría que la nueva pestaña controle la página original. -->
+         <!-- Instagram de IsaFlowers FC ↗ --> <!-- Texto que mostraría el enlace si estuviera activo. -->
+        <!--/a--> <!-- Línea original de cierre del enlace comentado. -->
+      <!--/nav--> <!-- Línea original de cierre de la navegación comentada. -->
+
+      <p class="fan-note"> <!-- Inicia la nota de independencia del proyecto. -->
+        Proyecto independiente de fans. No está afiliado oficialmente a Isa Garcés. <!-- Explica que el proyecto no es oficial. -->
+      </p> <!-- Termina la nota de independencia. -->
+    </section> <!-- Termina la tarjeta de bienvenida. -->
+  </main> <!-- Termina el contenido principal. -->
+
+   <script> <!-- Inicia el JavaScript que controla el evento de entrada. -->
+    const btnIniciar = document.getElementById("btnIniciar"); // Busca el elemento que tenga el id btnIniciar.
+    const pantalla = document.querySelector(".welcome-screen"); // Busca el primer elemento con la clase welcome-screen.
+
+    btnIniciar.addEventListener("click", function () { // Configura una función para ejecutarse al hacer clic en btnIniciar.
+      btnIniciar.disabled = true; // Intenta desactivar el elemento para impedir otro clic.
+      pantalla.classList.add("salida"); // Añade la clase salida a la pantalla de bienvenida.
+
+      setTimeout(() => { // Programa una acción para ejecutarse después de un retraso.
+        window.location.href = "home.html"; // Cambia la página actual por home.html.
+      }, 700); // Define un retraso de 700 milisegundos.
+    }); // Termina la función asociada al evento de clic.
+  </script> <!-- Termina el JavaScript. -->
+</body> <!-- Termina el contenido visible de la página. -->
+</html> <!-- Termina el documento HTML. -->
