@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#26152f">
     <title>Proyectos — IsaFlowers Universe</title>
-    <link rel="icon" type="image/png" href="img/LogoT.png">
+    <link rel="icon" type="image/png" href="Img/LogoT.png">
     <link rel="stylesheet" href="styles.css"><script src="script.js" defer></script>
   </head>
   <body>
@@ -15,8 +15,8 @@
 
     <header class="site-header">
       <a class="brand" href="index.html">
-       <img
-       src="img/LogoT2.png"
+       <Img
+       src="Img/LogoT2.png"
        alt="IsaFlowers Universe"
        class="navbar-logo"
        >
@@ -77,8 +77,8 @@
 </main>
 <footer class="site-footer">
   <a class="brand footer-brand" href="index.html" aria-label="IsaFlowers Universe - Inicio">
-    <img
-    src="img/LogoT.png"
+    <Img
+    src="Img/LogoT.png"
     alt="IsaFlowers Universe"
     class="footer-logo"
     >
@@ -264,7 +264,7 @@ document.addEventListener('play', (event) => {
           video.src = project.video;
           art.appendChild(video);
         } else if (project.image) {
-          const image = document.createElement('img');
+          const image = document.createElement('Img');
           image.src = project.image;
           image.alt = `Imagen de ${project.title}`;
           art.appendChild(image);
@@ -431,7 +431,7 @@ document.addEventListener('play', (event) => {
   overflow: hidden;
 }
 
-.project-card-art img,
+.project-card-art Img,
 .project-card-art video,
 .project-card-art iframe {
   width: 100%;

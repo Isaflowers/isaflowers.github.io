@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#35152f">
   <meta name="description" content="Explora la música, el álbum debut y el trabajo de composición de Isa Garcés.">
   <title>Música — IsaFlowers Universe</title>
-  <link rel="icon" type="image/png" href="img/LogoT.png">
+  <link rel="icon" type="image/png" href="Img/LogoT.png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 <style>
@@ -109,7 +109,7 @@
   }
 
   /* Tamaño y forma de la portada */
-  .composition-slide img,
+  .composition-slide Img,
   .composition-cover-placeholder {
     display: block;
     width: 100%;
@@ -118,7 +118,7 @@
   }
 
   /* Ajuste de la imagen dentro de su cuadro */
-  .composition-slide img {
+  .composition-slide Img {
     object-fit: cover;
     box-shadow: 0 8px 22px rgba(53, 21, 47, .14);
   }
@@ -237,7 +237,7 @@
     }
 
     /* Reduce las portadas para que encajen en el celular */
-    .composition-slide img,
+    .composition-slide Img,
     .composition-cover-placeholder {
       width: min(100%, 150px);
       margin: 0 auto;
@@ -265,7 +265,7 @@
 
 <header class="site-header">
   <a class="brand" href="Home.html">
-    <img src="img/LogoT2.png" alt="IsaFlowers Universe" class="navbar-logo">
+    <Img src="Img/LogoT2.png" alt="IsaFlowers Universe" class="navbar-logo">
   </a>
 
   <button class="menu-toggle" aria-expanded="false"
@@ -409,7 +409,7 @@
 
 <footer class="site-footer">
   <a class="brand footer-brand" href="Home.html" aria-label="IsaFlowers Universe - Inicio">
-    <img src="img/LogoT.png" alt="IsaFlowers Universe" class="footer-logo">
+    <Img src="Img/LogoT.png" alt="IsaFlowers Universe" class="footer-logo">
   </a>
   <p>Hecho por fans, para fans. ♡</p>
   <div class="footer-links">
@@ -500,7 +500,7 @@
       slide.className = 'composition-slide';
 
       if (item.cover) {
-        const cover = document.createElement('img');
+        const cover = document.createElement('Img');
         cover.src = item.cover;
         cover.alt = `Portada de ${item.title}`;
         slide.appendChild(cover);

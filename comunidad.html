@@ -10,7 +10,7 @@
 
   <title>Comunidad — IsaFlowers Universe</title>
 
-  <link rel="icon" type="image/png" href="img/Logo.png">
+  <link rel="icon" type="image/png" href="Img/Logo.png">
   <link rel="stylesheet" href="styles.css">
 
   <script src="script.js" defer></script>
@@ -24,8 +24,8 @@
   <header class="site-header">
 
     <a class="brand" href="home.html">
-      <img
-        src="img/LogoT2.png"
+      <Img
+        src="Img/LogoT2.png"
         alt="IsaFlowers Universe"
         class="navbar-logo"
       >
@@ -720,8 +720,8 @@
 
     <div class="trivia-top">
       <span class="trivia-brand">
-  <img
-    src="img/LogoT2.png"
+  <Img
+    src="Img/LogoT2.png"
     alt="IsaFlowers Universe"
     class="game-logo"
   >
@@ -1401,7 +1401,7 @@
   padding: 8px;
 }
 
-#song-quiz-screen .sq-cover img {
+#song-quiz-screen .sq-cover Img {
   display: block;
   width: 100%;
   height: 100px;
@@ -1464,7 +1464,7 @@
   overflow: hidden;
 }
 
-#song-quiz-screen .sq-cover img {
+#song-quiz-screen .sq-cover Img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1539,8 +1539,8 @@
   <div class="sq-wrap">
   <div class="trivia-top">
   <span class="trivia-brand">
-    <img
-      src="img/LogoT2.png"
+    <Img
+      src="Img/LogoT2.png"
       alt="IsaFlowers Universe"
       class="game-logo"
     >
@@ -1580,15 +1580,15 @@
 
   // Agrega aquí las canciones disponibles para el juego.
   const songs = [
-    { title: 'Hilo Rojo', cover: 'img/HR.jpg' },
-    { title: 'Cursi', cover: 'img/Cursi.jpg' },
-    { title: 'Dia 22', cover: 'img/Dia22.jpg' },
-    { title: 'Estrella Fugaz', cover: 'img/EF.jpg' },
-    { title: 'Girasoles En la Casa', cover: 'img/GEC.jpg' },
-    { title: 'I Like It', cover: 'img/ILI.jpg' },
-    { title: 'La Cosa', cover: 'img/LC.jpg' },
-    { title: 'Lo Intento', cover: 'img/LI.jpg' },
-      { title: 'Quiero Hacerlo Bien Contigo <3', cover: 'img/QHBC.jpg' }
+    { title: 'Hilo Rojo', cover: 'Img/HR.jpg' },
+    { title: 'Cursi', cover: 'Img/Cursi.jpg' },
+    { title: 'Dia 22', cover: 'Img/Dia22.jpg' },
+    { title: 'Estrella Fugaz', cover: 'Img/EF.jpg' },
+    { title: 'Girasoles En la Casa', cover: 'Img/GEC.jpg' },
+    { title: 'I Like It', cover: 'Img/ILI.jpg' },
+    { title: 'La Cosa', cover: 'Img/LC.jpg' },
+    { title: 'Lo Intento', cover: 'Img/LI.jpg' },
+      { title: 'Quiero Hacerlo Bien Contigo <3', cover: 'Img/QHBC.jpg' }
   ];
 
   const levels = [
@@ -1741,7 +1741,7 @@
               draggable="true"
               data-cover="${song.index}"
               aria-label="Portada de una canción">
-              <img src="${song.cover}" alt="Portada de una canción">
+              <Img src="${song.cover}" alt="Portada de una canción">
             </button>
           `).join('')}
         </div>
@@ -2163,8 +2163,8 @@ document.addEventListener('keydown', event => {
   <div class="memory-wrap">
     <div class="memory-top">
   <span class="memory-brand">
-    <img
-      src="img/LogoT2.png"
+    <Img
+      src="Img/LogoT2.png"
       alt="IsaFlowers Universe"
       class="game-logo"
     >
@@ -2219,18 +2219,18 @@ document.addEventListener('keydown', event => {
 
   // Símbolos provisionales. Más adelante podremos usar las portadas.
   const symbols = [
-  'img/HR.jpg',
-'img/Cursi.jpg',
-'img/Dia22.jpg',
-'img/EF.jpg',
-'img/GEC.jpg',
-'img/ILI.jpg',
-'img/LC.jpg',
-'img/LI.jpg',
-'img/QHBC.jpg',
+  'Img/HR.jpg',
+'Img/Cursi.jpg',
+'Img/Dia22.jpg',
+'Img/EF.jpg',
+'Img/GEC.jpg',
+'Img/ILI.jpg',
+'Img/LC.jpg',
+'Img/LI.jpg',
+'Img/QHBC.jpg',
   'Img/DDA.jpg',
   'Img/Encanto.jpg',
-  'Img/img13.jpg'
+  'Img/Img13.jpg'
 ];
   const levels = {
     easy: { name: 'Fácil', pairs: 6 },
@@ -2333,12 +2333,12 @@ document.addEventListener('keydown', event => {
   function showCardFace(button, symbol) {
   button.replaceChildren();
 
-  const img = document.createElement('img');
-  img.src = symbol;
-  img.alt = 'Imagen de la pareja';
-  img.className = 'memory-card-image';
+  const Img = document.createElement('Img');
+  Img.src = symbol;
+  Img.alt = 'Imagen de la pareja';
+  Img.className = 'memory-card-image';
 
-  button.appendChild(img);
+  button.appendChild(Img);
 }
 
   function startGame(level) {
@@ -2773,8 +2773,8 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
   <div class="ws-wrap">
   <div class="ws-top">
   <span class="ws-brand">
-    <img
-      src="img/LogoT2.png"
+    <Img
+      src="Img/LogoT2.png"
       alt="IsaFlowers Universe"
       class="game-logo"
     >
@@ -3350,8 +3350,8 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
 
   <header class="crossword-top">
     <span class="crossword-brand">
-      <img
-        src="img/LogoT2.png"
+      <Img
+        src="Img/LogoT2.png"
         alt="IsaFlowers Universe"
         class="game-logo"
       >
@@ -4341,8 +4341,8 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
 
   <header class="guess-top">
     <span class="guess-brand">
-      <img
-        src="img/LogoT2.png"
+      <Img
+        src="Img/LogoT2.png"
         alt="IsaFlowers Universe"
         class="game-logo"
       >
@@ -4905,7 +4905,7 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
   // CONFIGURACIÓN
   // =====================================================
 
-  const TOTAL_RONDAS = 1;
+  const TOTAL_RONDAS = 10;
   const DURACION_FRAGMENTO = 5;
   const PUNTOS_ACIERTO = 10;
 
