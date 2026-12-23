@@ -2698,6 +2698,29 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
     user-select: none;
   }
 
+  .ws-board-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .ws-layout > div { min-width: 0; }
+
+  .ws-grid {
+    min-width: calc(var(--ws-size, 8) * 32px);
+  }
+
+  .board-scroll-hint {
+    display: none;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 600px) {
+    .board-scroll-hint { display: block; }
+  }
+
   .ws-cell {
     aspect-ratio: 1;
     min-width: 0;
@@ -2854,8 +2877,11 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
 
       <div class="ws-layout">
         <div>
-          <div class="ws-grid" id="ws-grid"
-               aria-label="Cuadrícula de letras"></div>
+          <p class="board-scroll-hint">Si el tablero no cabe, desliza hacia los lados.</p>
+          <div class="ws-board-scroll" tabindex="0" role="region" aria-label="Tablero de sopa de letras">
+            <div class="ws-grid" id="ws-grid"
+                 aria-label="Cuadrícula de letras"></div>
+          </div>
 
           <p class="ws-message" id="ws-message" aria-live="polite">
             ¡Encuentra la primera palabra!
@@ -3149,6 +3175,7 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
     const gridElement = $('ws-grid');
 
     gridElement.innerHTML = '';
+    gridElement.style.setProperty('--ws-size', size);
     gridElement.style.gridTemplateColumns =
       `repeat(${size}, minmax(0, 1fr))`;
 
@@ -3253,9 +3280,7 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
 
     const match = levels[currentLevel].words.find(word =>
       !found.has(word) &&
-      (word === selectedWord || word === reversedWord) &&
-      placements[word].length === selectedIndexes.length &&
-      placements[word].every(i => selectedIndexes.includes(i))
+      (word === selectedWord || word === reversedWord)
     );
 
     if (!match) {
@@ -3267,7 +3292,7 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
 
     found.add(match);
 
-    placements[match].forEach(i => {
+    selectedIndexes.forEach(i => {
       cells[i].classList.add('ws-found');
     });
 
@@ -3577,6 +3602,19 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
     margin: 22px auto;
   }
 
+  #crossword-screen .cw-board-scroll {
+    width: min(100%, 580px);
+    overflow-x: auto;
+    margin: 18px auto;
+    padding-bottom: 8px;
+  }
+
+  #crossword-screen .cw-board-scroll .cw-board {
+    min-width: calc(var(--cw-size) * 34px);
+    max-width: none;
+    margin: 0;
+  }
+
   #crossword-screen .cw-cell {
     position: relative;
     aspect-ratio: 1;
@@ -3741,7 +3779,11 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
     }
 
     #crossword-screen .cw-cell .cw-number {
-      font-size: 6px;
+      font-size: 9px;
+    }
+
+    #crossword-screen .cw-cell input {
+      font-size: 16px;
     }
 
     #crossword-screen .cw-clues {
@@ -4138,13 +4180,14 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
         Puedes usar las pistas para orientarte.
       </p>
 
-      <div
-        class="cw-board"
-        style="--cw-size:${ancho};grid-template-columns:repeat(${ancho},minmax(0,1fr))"
-      >
-
-        ${celdasHTML}
-
+      <p class="board-scroll-hint">Si el tablero no cabe, desliza hacia los lados.</p>
+      <div class="cw-board-scroll" tabindex="0" role="region" aria-label="Tablero del crucigrama">
+        <div
+          class="cw-board"
+          style="--cw-size:${ancho};grid-template-columns:repeat(${ancho},minmax(0,1fr))"
+        >
+          ${celdasHTML}
+        </div>
       </div>
 
       <div class="cw-clues">
