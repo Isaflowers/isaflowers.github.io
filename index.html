@@ -237,7 +237,6 @@
       <a id="btnIniciar" class="enter-link" href="home.html">
   Entrar al universo <span aria-hidden="true">&nbsp;→</span>
 </a><!-- Muestra el texto y una flecha decorativa que se oculta a lectores de pantalla. -->
-      </a> <!-- Termina el enlace de entrada. -->
 
       <nav class="socials" aria-label="Redes sociales"> <!-- Inicia la navegación de redes y le asigna un nombre accesible. -->
         <!--a-->  <!--Inicio del comentario que mantiene desactivado el primer enlace social. -->
@@ -267,11 +266,18 @@
     const btnIniciar = document.getElementById("btnIniciar"); // Busca el elemento que tenga el id btnIniciar.
     const pantalla = document.querySelector(".welcome-screen"); // Busca el primer elemento con la clase welcome-screen.
 
-    btnIniciar.addEventListener("click", function () { // Configura una función para ejecutarse al hacer clic en btnIniciar.
-      btnIniciar.disabled = true; // Intenta desactivar el elemento para impedir otro clic.
+    let navegando = false;
+    btnIniciar.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (navegando) return;
+      navegando = true;
       pantalla.classList.add("salida"); // Añade la clase salida a la pantalla de bienvenida.
 
-      setTimeout(() => { // Programa una acción para ejecutarse después de un retraso.
+      setTimeout(async () => { // Programa una acción para ejecutarse después de un retraso.
+        const animaciones = (pantalla.getAnimations?.({ subtree: true }) ?? []).filter(
+          (animacion) => typeof animacion.animationName === "string" && animacion.playState === "running"
+        );
+        await Promise.allSettled(animaciones.map((animacion) => animacion.finished));
         window.location.href = "home.html"; // Cambia la página actual por home.html.
       }, 700); // Define un retraso de 700 milisegundos.
     }); // Termina la función asociada al evento de clic.
