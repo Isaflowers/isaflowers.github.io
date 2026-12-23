@@ -199,6 +199,65 @@
       } /* Terminan los ajustes de los enlaces para móviles. */
     } /* Terminan los estilos para pantallas pequeñas. */
 
+    .entrada-transicion {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .entrada-transicion::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 45% 35%, #75486f 0%, #39233e 50%, #26152f 85%);
+      animation: entrada-velo 1.6s ease-in-out both;
+    }
+
+    .entrada-petalo {
+      position: absolute;
+      left: var(--inicio-x);
+      top: var(--inicio-y);
+      width: var(--tamano);
+      aspect-ratio: 1 / 0.7;
+      border-radius: 85% 12% 85% 20%;
+      background: linear-gradient(145deg, #fff0f5, #ef9cbc 50%, #b96091);
+      box-shadow: 0 0 12px #f7a9ce66;
+      animation: entrada-petalo 1.35s ease-in-out var(--retraso) both;
+    }
+
+    .entrada-destello {
+      position: absolute;
+      left: var(--inicio-x);
+      top: var(--inicio-y);
+      width: var(--tamano);
+      aspect-ratio: 1;
+      background: #ffe4c8;
+      clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 38%);
+      animation: entrada-destello 0.8s ease-in-out var(--retraso) both;
+    }
+
+    @keyframes entrada-velo {
+      0% { opacity: 0; }
+      35% { opacity: 0.12; }
+      70% { opacity: 0.42; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes entrada-petalo {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-35deg) scale(0.7); }
+      18% { opacity: 0.95; }
+      50% { transform: translate3d(calc(var(--recorrido-x) * 0.5), var(--arco), 0) rotate(115deg) scale(1); }
+      82% { opacity: 0.8; }
+      100% { opacity: 0; transform: translate3d(var(--recorrido-x), var(--recorrido-y), 0) rotate(270deg) scale(0.8); }
+    }
+
+    @keyframes entrada-destello {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      45% { opacity: 0.85; transform: scale(1) rotate(35deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) { /* Comprueba si el dispositivo solicita reducir el movimiento. */
       *, /* Selecciona todos los elementos. */
       *::before, /* Selecciona los elementos decorativos ::before. */
@@ -267,20 +326,66 @@
     const pantalla = document.querySelector(".welcome-screen"); // Busca el primer elemento con la clase welcome-screen.
 
     let navegando = false;
+    let transicion = null;
+
+    function crearTransicion() {
+      const capa = document.createElement("div");
+      capa.className = "entrada-transicion";
+      capa.setAttribute("aria-hidden", "true");
+
+      for (let i = 0; i < 18; i++) {
+        const petalo = document.createElement("span");
+        const izquierda = i % 2 === 0;
+        petalo.className = "entrada-petalo";
+        petalo.style.setProperty("--inicio-x", izquierda ? "-12vw" : "112vw");
+        petalo.style.setProperty("--inicio-y", (8 + (i * 17) % 91) + "vh");
+        petalo.style.setProperty("--recorrido-x", izquierda ? "125vw" : "-125vw");
+        petalo.style.setProperty("--recorrido-y", ((i % 5 - 2) * 5) + "vh");
+        petalo.style.setProperty("--arco", (-8 - i % 5 * 2) + "vh");
+        petalo.style.setProperty("--tamano", (13 + i % 5 * 5) + "px");
+        petalo.style.setProperty("--retraso", (i % 5 * 0.06) + "s");
+        capa.appendChild(petalo);
+      }
+
+      for (let i = 0; i < 12; i++) {
+        const destello = document.createElement("span");
+        destello.className = "entrada-destello";
+        destello.style.setProperty("--inicio-x", (8 + (i * 23) % 85) + "vw");
+        destello.style.setProperty("--inicio-y", (10 + (i * 19) % 80) + "vh");
+        destello.style.setProperty("--tamano", (9 + i % 3 * 5) + "px");
+        destello.style.setProperty("--retraso", (0.12 + i % 5 * 0.13) + "s");
+        capa.appendChild(destello);
+      }
+
+      document.body.appendChild(capa);
+      return capa;
+    }
+
     btnIniciar.addEventListener("click", function (event) {
       event.preventDefault();
       if (navegando) return;
       navegando = true;
-      pantalla.classList.add("salida"); // Añade la clase salida a la pantalla de bienvenida.
+      pantalla.classList.add("salida");
 
-      setTimeout(async () => { // Programa una acción para ejecutarse después de un retraso.
-        const animaciones = (pantalla.getAnimations?.({ subtree: true }) ?? []).filter(
-          (animacion) => typeof animacion.animationName === "string" && animacion.playState === "running"
-        );
-        await Promise.allSettled(animaciones.map((animacion) => animacion.finished));
-        window.location.href = "home.html"; // Cambia la página actual por home.html.
-      }, 700); // Define un retraso de 700 milisegundos.
-    }); // Termina la función asociada al evento de clic.
+      const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!movimientoReducido) transicion = crearTransicion();
+
+      setTimeout(async () => {
+        if (transicion) {
+          const animaciones = transicion.getAnimations?.({ subtree: true }) ?? [];
+          await Promise.allSettled(animaciones.map((animacion) => animacion.finished));
+        }
+        window.location.href = "home.html";
+      }, movimientoReducido ? 0 : 1600);
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      transicion?.remove();
+      transicion = null;
+      navegando = false;
+      pantalla.classList.remove("salida");
+    });
   </script> <!-- Termina el JavaScript. -->
 </body> <!-- Termina el contenido visible de la página. -->
 </html> <!-- Termina el documento HTML. -->
