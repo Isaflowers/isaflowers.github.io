@@ -2136,6 +2136,20 @@ document.addEventListener('keydown', event => {
 
     @media (max-width: 480px) {
       #memory-screen { padding: 14px; }
+      #memory-screen .memory-brand {
+        flex: 0 1 140px;
+        min-width: 0;
+      }
+
+      #memory-screen .game-logo {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      #memory-screen .memory-back {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
 
       #memory-screen .memory-wrap {
         min-height: calc(100dvh - 28px);
@@ -4877,9 +4891,9 @@ button.setAttribute('aria-label', 'Tarjeta revelada');
 
   const canciones = [
     { titulo: "AMULETO", archivo: "song/AMULETO.mp3" },
-    { titulo: "los casi ----", archivo: "song/c2.mp3" },
-   { titulo: "Los no besos", archivo: "song/c4.mp3" },
-   { titulo: "Después del Amor", archivo: "song/c4.mp3" },
+    { titulo: "Los casi-_ _ _ _", archivo: "song/c2.mp3" },
+   // Los no-besos queda pendiente de un fragmento de audio propio.
+   { titulo: "Después del amor...", archivo: "song/c4.mp3" },
    { titulo: "Ya se nadar", archivo: "song/c5.mp3" },
    { titulo: "Cursi (La La Land)", archivo: "song/Cursi (La La Land).mp3" },
    { titulo: "Día 22", archivo: "song/Día 22.mp3" },

@@ -2009,3 +2009,18 @@ body { /* Actualiza el cuerpo de la página. */
     width: 120px; /* Reduce el ancho del logo a 120 píxeles. */
   } /* Terminan los ajustes del logo móvil. */
 } /* Termina el último bloque CSS. */
+@media (max-width: 650px) {
+  .review-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-card,
+  .review-bottom > div {
+    min-width: 0;
+  }
+
+  .review-bottom strong,
+  .review-bottom small {
+    overflow-wrap: anywhere;
+  }
+}
